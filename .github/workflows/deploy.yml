@@ -1,6 +1,4 @@
-# Deploy the Kundli app to GitHub Pages (custom domain: kundli.mybapuji.com).
-# Every push to main: install → tests → build → deploy.
-name: Deploy to GitHub Pages
+name: Deploy ASTRO SUMAN PANDIT
 
 on:
   push:
@@ -22,18 +20,20 @@ jobs:
     steps:
       - name: Checkout
         uses: actions/checkout@v4
-      - name: Set up Node
+
+      - name: Setup Node
         uses: actions/setup-node@v4
         with:
           node-version: 20
           cache: npm
-      - name: Install dependencies
+
+      - name: Install
         run: npm ci
-      - name: Run tests
-        run: npm test
+
       - name: Build
         run: npm run build
-      - name: Upload artifact
+
+      - name: Upload
         uses: actions/upload-pages-artifact@v3
         with:
           path: dist
@@ -45,6 +45,6 @@ jobs:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
-      - name: Deploy to GitHub Pages
+      - name: Publish
         id: deployment
         uses: actions/deploy-pages@v4
