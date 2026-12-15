@@ -1080,3 +1080,33 @@ if (prefill.any) {
   // Auto-run only when every required value arrived — nothing left to type.
   if (Object.keys(validateBirth(readForm())).length === 0) submitForm()
 }
+const extraSections = `
+  <section class="card" id="services">
+    <h2>हमारी ज्योतिष सेवाएँ एवं शुल्क</h2>
+    <p>ऑनलाइन बेसिक जन्म कुंडली — <strong>निःशुल्क</strong></p>
+    <p>विस्तृत जन्म कुंडली रिपोर्ट — <strong>₹199</strong></p>
+    <p>कुंडली मिलान — <strong>₹151</strong></p>
+    <p>विवाह संबंधी परामर्श — <strong>₹301</strong></p>
+    <p>करियर एवं व्यवसाय परामर्श — <strong>₹301</strong></p>
+    <p>व्यक्तिगत ज्योतिष परामर्श (15 मिनट) — <strong>₹501</strong></p>
+    <p>विस्तृत ज्योतिष परामर्श (30 मिनट) — <strong>₹901</strong></p>
+  </section>
+
+  <section class="card" id="contact">
+    <h2>संपर्क एवं ऑनलाइन बुकिंग</h2>
+    <p><strong>ASTRO SUMAN PANDIT</strong></p>
+    <p>मोबाइल: <a href="tel:8986034443">8986034443</a></p>
+    <p>ईमेल: <a href="mailto:panditastrosuman@gmail.com">panditastrosuman@gmail.com</a></p>
+    <p>
+      <a href="https://wa.me/918986034443?text=Namaste%2C%20mujhe%20jyotish%20seva%20ki%20booking%20karni%20hai." target="_blank" rel="noopener">
+        WhatsApp पर बुकिंग करें
+      </a>
+    </p>
+    <p>ऑनलाइन भुगतान: UPI उपलब्ध है। भुगतान विवरण बुकिंग के समय प्राप्त करें।</p>
+  </section>
+`;
+
+const siteFooter = document.querySelector('.site-footer');
+if (siteFooter) {
+  siteFooter.insertAdjacentHTML('beforebegin', extraSections);
+  }
