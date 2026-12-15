@@ -92,7 +92,7 @@ async function main() {
   report.className = 'phal'
   report.innerHTML = renderReport(data, { lazyImages: !wantsPrint })
   const name = (p.name || '').trim() || 'जातक'
-  document.title = `${name} — जन्म कुंडली फलादेश | mybapuji.com`
+  document.title = `${name} — जन्म कुंडली फलादेश | ASTRO SUMAN PANDIT`
   document.body.classList.add('ready')
   bar.hidden = wantsPrint
   printBtn.addEventListener('click', () => window.print())
