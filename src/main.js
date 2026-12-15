@@ -1112,3 +1112,20 @@ const bookingHTML = `
 
 document.querySelector(".site-footer")?.insertAdjacentHTML("beforebegin", bookingHTML);
       
+// ASTRO SUMAN PANDIT - Astrologer Profile
+const astrologerProfileHTML = `
+<section style="max-width:1080px;margin:35px auto;padding:25px 16px;text-align:center;">
+  <h2 style="color:#a94f05;">हमारे ज्योतिष सलाहकार</h2>
+  <img
+    src="/kundli/file_00000000149482119cf4843cac43606a.png"
+    alt="Kanhai Kumar - Astro Suman Pandit"
+    style="width:220px;height:260px;object-fit:cover;border-radius:16px;border:3px solid #e8c99f;box-shadow:0 4px 15px #0002;"
+  >
+  <h2 style="color:#6d3a12;margin-bottom:6px;">KANHAI KUMAR</h2>
+  <h3 style="color:#a94f05;margin-top:0;">Founder & Astrology Consultant</h3>
+  <p>ASTRO SUMAN PANDIT के माध्यम से ज्योतिषीय सेवाएँ एवं परामर्श।</p>
+  <p style="color:#777;">माता श्री सुमन जी के नाम से स्थापित।</p>
+</section>
+`;
+
+document.querySelector(".site-footer")?.insertAdjacentHTML("beforebegin", astrologerProfileHTML);
