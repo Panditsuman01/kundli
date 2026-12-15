@@ -1128,3 +1128,57 @@ const astrologerProfileHTML = `
 `;
 
 document.querySelector(".site-footer")?.insertAdjacentHTML("beforebegin", astrologerProfileHTML);
+// ASTRO SUMAN PANDIT - About, Contact, Terms & Social Media
+
+const extraWebsiteHTML = `
+<section id="about-us" style="max-width:1080px;margin:30px auto;padding:25px 16px;text-align:center;">
+  <h2 style="color:#a94f05;">About Us</h2>
+  <p>ASTRO SUMAN PANDIT में आपका स्वागत है। हमारा उद्देश्य वैदिक ज्योतिष से जुड़ी जानकारी और परामर्श को सरल एवं सहज तरीके से उपलब्ध कराना है।</p>
+  <p>हमारी वेबसाइट पर आप जन्म कुंडली, कुंडली मिलान, विवाह, करियर और व्यवसाय से संबंधित ज्योतिषीय परामर्श प्राप्त कर सकते हैं।</p>
+  <p><strong>KANHAI KUMAR</strong><br>Founder & Astrology Consultant</p>
+</section>
+
+<section id="contact-us" style="max-width:1080px;margin:30px auto;padding:25px 16px;text-align:center;">
+  <h2 style="color:#a94f05;">Contact Us</h2>
+  <p>ज्योतिषीय परामर्श या बुकिंग से संबंधित सहायता के लिए WhatsApp पर संपर्क करें।</p>
+  <a href="https://wa.me/918986034443?text=Namaste%2C%20mujhe%20ASTRO%20SUMAN%20PANDIT%20se%20sampark%20karna%20hai."
+     target="_blank" rel="noopener"
+     style="display:inline-block;background:#168b50;color:white;padding:12px 25px;border-radius:8px;text-decoration:none;font-weight:bold;">
+     WhatsApp पर संपर्क करें
+  </a>
+</section>
+
+<section id="terms-conditions" style="max-width:1080px;margin:30px auto;padding:25px 16px;">
+  <h2 style="text-align:center;color:#a94f05;">Terms & Conditions</h2>
+  <ul style="line-height:1.9;">
+    <li>ज्योतिषीय सेवाएँ पारंपरिक मान्यताओं और व्याख्याओं पर आधारित हैं।</li>
+    <li>ज्योतिषीय परामर्श किसी भी प्रकार की निश्चित भविष्यवाणी या परिणाम की गारंटी नहीं देता।</li>
+    <li>जन्म कुंडली बनाने के लिए दी गई जन्म तारीख, समय और स्थान की जानकारी सही होना आवश्यक है।</li>
+    <li>भुगतान वाली सेवाओं की फीस बुकिंग के समय बताई गई फीस के अनुसार होगी।</li>
+    <li>बुकिंग, रद्दीकरण या अन्य सहायता के लिए WhatsApp पर संपर्क करें।</li>
+    <li>ज्योतिषीय सलाह को चिकित्सा, कानूनी या वित्तीय विशेषज्ञ की सलाह का विकल्प न मानें।</li>
+  </ul>
+</section>
+
+<section id="social-media" style="max-width:1080px;margin:30px auto;padding:25px 16px;text-align:center;">
+  <h2 style="color:#a94f05;">Follow Us</h2>
+  <p>सोशल मीडिया पर ASTRO SUMAN PANDIT से जुड़ें।</p>
+  <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+    <a href="https://www.instagram.com/panditastrosuman/" target="_blank" rel="noopener"
+       style="background:#b83280;color:white;padding:11px 18px;border-radius:8px;text-decoration:none;">📸 Instagram</a>
+    <a href="https://www.facebook.com/profile.php?id=61583240425869" target="_blank" rel="noopener"
+       style="background:#1877f2;color:white;padding:11px 18px;border-radius:8px;text-decoration:none;">f Facebook</a>
+    <a href="https://youtube.com/@astrosumanpandit01" target="_blank" rel="noopener"
+       style="background:#d92323;color:white;padding:11px 18px;border-radius:8px;text-decoration:none;">▶ YouTube</a>
+  </div>
+</section>
+
+<nav style="max-width:1080px;margin:20px auto;padding:15px;text-align:center;display:flex;justify-content:center;gap:15px;flex-wrap:wrap;">
+  <a href="#about-us">About Us</a>
+  <a href="#contact-us">Contact Us</a>
+  <a href="#terms-conditions">Terms & Conditions</a>
+  <a href="#social-media">Social Media</a>
+</nav>
+`;
+
+document.querySelector(".site-footer")?.insertAdjacentHTML("beforebegin", extraWebsiteHTML);
