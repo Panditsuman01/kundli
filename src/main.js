@@ -1124,7 +1124,6 @@ const astrologerProfileHTML = `
   <h2 style="color:#6d3a12;margin-bottom:6px;">KANHAI KUMAR</h2>
   <h3 style="color:#a94f05;margin-top:0;">Founder & Astrology Consultant</h3>
   <p>ASTRO SUMAN PANDIT के माध्यम से ज्योतिषीय सेवाएँ एवं परामर्श।</p>
-  <p style="color:#777;">माता श्री सुमन जी के नाम से स्थापित।</p>
 </section>
 `;
 
