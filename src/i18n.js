@@ -5,8 +5,8 @@
 const STRINGS = {
   hi: {
     'app.docTitle': 'कुंडली — जन्मपत्री',
-    'app.title': 'ASTRO SUMAN PANDIT'
-    'app.subtitle': 'वैदिक ज्योतिष एवं जन्म कुंडली'
+    'app.title': 'ASTRO SUMAN PANDIT',
+'app.subtitle': 'वैदिक ज्योतिष एवं जन्म कुंडली',
     'app.badge': '✨ 100% Free कुंडली — बिना साइन-अप',
     'lang.switchTo': 'English',
 
