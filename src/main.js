@@ -1080,3 +1080,35 @@ if (prefill.any) {
   // Auto-run only when every required value arrived — nothing left to type.
   if (Object.keys(validateBirth(readForm())).length === 0) submitForm()
 }
+// ASTRO SUMAN PANDIT - Booking Services
+const bookingServices = [
+  ["Online Basic Birth Kundli", "Free"],
+  ["Detailed Birth Chart Report", "₹199"],
+  ["Kundli Matching", "₹151"],
+  ["Marriage Consultation", "₹301"],
+  ["Career / Business Consultation", "₹301"],
+  ["Personal Astrology Consultation (15 min)", "₹501"],
+  ["Extended Astrology Consultation (30 min)", "₹901"]
+];
+
+const bookingHTML = `
+<section style="max-width:1080px;margin:30px auto;padding:20px 16px;">
+  <h2 style="text-align:center;color:#a94f05;">हमारी ज्योतिष सेवाएँ एवं बुकिंग</h2>
+  <p style="text-align:center;">अपनी पसंद की सेवा चुनें और WhatsApp पर बुकिंग करें।</p>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;">
+    ${bookingServices.map(([name, price]) => `
+      <div style="background:white;border:1px solid #f0dcc4;border-radius:14px;padding:20px;text-align:center;box-shadow:0 3px 12px #0000000a;">
+        <h3 style="color:#6d3a12;font-size:17px;">${name}</h3>
+        <p style="font-size:23px;font-weight:bold;color:#a94f05;">${price}</p>
+        <a href="https://wa.me/918986034443?text=${encodeURIComponent("नमस्ते, मुझे "+name+" सेवा बुक करनी है। फीस: "+price)}" target="_blank" rel="noopener"
+          style="display:inline-block;background:#a94f05;color:white;padding:11px 22px;border-radius:8px;text-decoration:none;font-weight:bold;">
+          बुकिंग करें
+        </a>
+      </div>
+    `).join("")}
+  </div>
+</section>
+`;
+
+document.querySelector(".site-footer")?.insertAdjacentHTML("beforebegin", bookingHTML);
+      
