@@ -1182,3 +1182,141 @@ const extraWebsiteHTML = `
 `;
 
 document.querySelector(".site-footer")?.insertAdjacentHTML("beforebegin", extraWebsiteHTML);
+// ASTRO SUMAN PANDIT - Full Website Hindi / English Translation
+
+function applyCustomWebsiteLanguage() {
+  const english = getLang() === 'en';
+  const sections = document.querySelectorAll('.wrap > section');
+
+  // 1. Booking Services
+  const booking = sections[0];
+  if (booking) {
+    booking.querySelector('h2').textContent = english ? 'Our Astrology Services & Booking' : 'हमारी ज्योतिष सेवाएँ एवं बुकिंग';
+    booking.querySelector('p').textContent = english ? 'Choose your preferred service and book through WhatsApp.' : 'अपनी पसंद की सेवा चुनें और WhatsApp पर बुकिंग करें।';
+
+    const namesHi = [
+      'Online Basic Birth Kundli',
+      'Detailed Birth Chart Report',
+      'Kundli Matching',
+      'Marriage Consultation',
+      'Career / Business Consultation',
+      'Personal Astrology Consultation (15 min)',
+      'Extended Astrology Consultation (30 min)'
+    ];
+    const namesEn = [
+      'Online Basic Birth Kundli',
+      'Detailed Birth Chart Report',
+      'Kundli Matching',
+      'Marriage Consultation',
+      'Career / Business Consultation',
+      'Personal Astrology Consultation (15 min)',
+      'Extended Astrology Consultation (30 min)'
+    ];
+    const namesHiDisplay = [
+      'ऑनलाइन बेसिक जन्म कुंडली',
+      'विस्तृत जन्म कुंडली रिपोर्ट',
+      'कुंडली मिलान',
+      'विवाह परामर्श',
+      'करियर / व्यवसाय परामर्श',
+      'व्यक्तिगत ज्योतिष परामर्श (15 मिनट)',
+      'विस्तृत ज्योतिष परामर्श (30 मिनट)'
+    ];
+
+    booking.querySelectorAll('div[style*="background:white"]').forEach((card, i) => {
+      if (namesEn[i]) card.querySelector('h3').textContent = english ? namesEn[i] : namesHiDisplay[i];
+      const button = card.querySelector('a');
+      if (button) button.textContent = english ? 'Book Now' : 'बुकिंग करें';
+    });
+  }
+
+  // 2. Astrologer Profile
+  const profile = sections[1];
+  if (profile) {
+    profile.querySelector('h2').textContent = english ? 'Our Astrology Consultant' : 'हमारे ज्योतिष सलाहकार';
+    const headings = profile.querySelectorAll('h2');
+    if (headings[1]) headings[1].textContent = 'KANHAI KUMAR';
+    const role = profile.querySelector('h3');
+    if (role) role.textContent = english ? 'Founder & Astrology Consultant' : 'संस्थापक एवं वैदिक ज्योतिष सलाहकार';
+    const para = profile.querySelector('p');
+    if (para) para.textContent = english
+      ? 'Astrology services and consultations through ASTRO SUMAN PANDIT.'
+      : 'ASTRO SUMAN PANDIT के माध्यम से ज्योतिषीय सेवाएँ एवं परामर्श।';
+  }
+
+  // 3. About Us
+  const about = sections[2];
+  if (about) {
+    about.querySelector('h2').textContent = english ? 'About Us' : 'हमारे बारे में';
+    const p = about.querySelectorAll('p');
+    if (p[0]) p[0].textContent = english
+      ? 'Welcome to ASTRO SUMAN PANDIT. Our aim is to make Vedic astrology information and consultation simple and accessible.'
+      : 'ASTRO SUMAN PANDIT में आपका स्वागत है। हमारा उद्देश्य वैदिक ज्योतिष से जुड़ी जानकारी और परामर्श को सरल एवं सहज तरीके से उपलब्ध कराना है।';
+    if (p[1]) p[1].textContent = english
+      ? 'Our website offers birth kundli, kundli matching, marriage, career and business-related astrology consultations.'
+      : 'हमारी वेबसाइट पर आप जन्म कुंडली, कुंडली मिलान, विवाह, करियर और व्यवसाय से संबंधित ज्योतिषीय परामर्श प्राप्त कर सकते हैं।';
+  }
+
+  // 4. Contact Us
+  const contact = sections[3];
+  if (contact) {
+    contact.querySelector('h2').textContent = english ? 'Contact Us' : 'संपर्क करें';
+    const p = contact.querySelector('p');
+    if (p) p.textContent = english
+      ? 'For astrology consultation or booking assistance, contact us on WhatsApp.'
+      : 'ज्योतिषीय परामर्श या बुकिंग से संबंधित सहायता के लिए WhatsApp पर संपर्क करें।';
+    const button = contact.querySelector('a');
+    if (button) button.textContent = english ? 'Contact on WhatsApp' : 'WhatsApp पर संपर्क करें';
+  }
+
+  // 5. Terms & Conditions
+  const terms = sections[4];
+  if (terms) {
+    terms.querySelector('h2').textContent = english ? 'Terms & Conditions' : 'नियम एवं शर्तें';
+    const hi = [
+      'ज्योतिषीय सेवाएँ पारंपरिक मान्यताओं और व्याख्याओं पर आधारित हैं।',
+      'ज्योतिषीय परामर्श किसी भी प्रकार की निश्चित भविष्यवाणी या परिणाम की गारंटी नहीं देता।',
+      'जन्म कुंडली बनाने के लिए दी गई जन्म तारीख, समय और स्थान की जानकारी सही होना आवश्यक है।',
+      'भुगतान वाली सेवाओं की फीस बुकिंग के समय बताई गई फीस के अनुसार होगी।',
+      'बुकिंग, रद्दीकरण या अन्य सहायता के लिए WhatsApp पर संपर्क करें।',
+      'ज्योतिषीय सलाह को चिकित्सा, कानूनी या वित्तीय विशेषज्ञ की सलाह का विकल्प न मानें।'
+    ];
+    const en = [
+      'Astrology services are based on traditional beliefs and interpretations.',
+      'Astrological consultation does not guarantee definite predictions or outcomes.',
+      'Please provide accurate date, time and place of birth for preparing a birth chart.',
+      'Fees for paid services will be as displayed at the time of booking.',
+      'For booking, cancellation or other assistance, please contact us on WhatsApp.',
+      'Astrological advice is not a substitute for professional medical, legal or financial advice.'
+    ];
+    terms.querySelectorAll('li').forEach((li, i) => {
+      li.textContent = english ? en[i] : hi[i];
+    });
+  }
+
+  // 6. Social Media
+  const social = sections[5];
+  if (social) {
+    social.querySelector('h2').textContent = english ? 'Follow Us' : 'हमसे जुड़ें';
+    const p = social.querySelector('p');
+    if (p) p.textContent = english
+      ? 'Connect with ASTRO SUMAN PANDIT on social media.'
+      : 'सोशल मीडिया पर ASTRO SUMAN PANDIT से जुड़ें।';
+  }
+
+  // Footer navigation links
+  const footerNav = document.querySelector('.wrap > nav');
+  if (footerNav) {
+    const labels = english
+      ? ['About Us', 'Contact Us', 'Terms & Conditions', 'Social Media']
+      : ['हमारे बारे में', 'संपर्क करें', 'नियम एवं शर्तें', 'सोशल मीडिया'];
+    footerNav.querySelectorAll('a').forEach((a, i) => {
+      if (labels[i]) a.textContent = labels[i];
+    });
+  }
+}
+
+// भाषा बटन दबाने पर सभी नए सेक्शन भी बदलेंगे।
+langToggle.addEventListener('click', applyCustomWebsiteLanguage);
+
+// पहली बार वेबसाइट खुलने पर सही भाषा दिखाएँ।
+applyCustomWebsiteLanguage();
