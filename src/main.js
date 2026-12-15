@@ -1335,3 +1335,61 @@ function applyTopMenuLanguage() {
 
 langToggle.addEventListener('click', applyTopMenuLanguage);
 applyTopMenuLanguage();
+// ASTRO SUMAN PANDIT - Customer Feedback Section
+const reviewsHTML = `
+<section id="customer-reviews" style="max-width:1080px;margin:30px auto;padding:25px 16px;text-align:center;background:#fffaf3;border-radius:16px;">
+  <h2 id="review-title" style="color:#a94f05;">ग्राहकों के अनुभव</h2>
+  <p id="review-intro">अपना अनुभव हमारे साथ साझा करें। आपका सुझाव हमारे लिए महत्वपूर्ण है।</p>
+  <div style="max-width:550px;margin:20px auto;">
+    <input id="review-name" type="text" placeholder="आपका नाम (वैकल्पिक)"
+      style="width:100%;box-sizing:border-box;padding:13px;margin-bottom:12px;border:1px solid #e8c99f;border-radius:8px;">
+    <textarea id="review-message" rows="4" placeholder="अपना अनुभव लिखें..."
+      style="width:100%;box-sizing:border-box;padding:13px;border:1px solid #e8c99f;border-radius:8px;"></textarea>
+    <button id="review-send" type="button"
+      style="margin-top:14px;background:#168b50;color:white;padding:13px 25px;border:0;border-radius:8px;font-weight:bold;">
+      WhatsApp पर अनुभव भेजें
+    </button>
+  </div>
+  <p id="review-note" style="font-size:13px;color:#777;">आपकी अनुमति के बाद ही आपका अनुभव वेबसाइट पर प्रकाशित किया जाएगा।</p>
+</section>
+`;
+
+document.querySelector('.site-footer')?.insertAdjacentHTML('beforebegin', reviewsHTML);
+
+function applyReviewLanguage() {
+  const en = getLang() === 'en';
+  const title = document.getElementById('review-title');
+  const intro = document.getElementById('review-intro');
+  const name = document.getElementById('review-name');
+  const message = document.getElementById('review-message');
+  const send = document.getElementById('review-send');
+  const note = document.getElementById('review-note');
+
+  if (!title) return;
+  title.textContent = en ? 'Customer Testimonials' : 'ग्राहकों के अनुभव';
+  intro.textContent = en
+    ? 'Share your experience with us. Your feedback matters.'
+    : 'अपना अनुभव हमारे साथ साझा करें। आपका सुझाव हमारे लिए महत्वपूर्ण है।';
+  name.placeholder = en ? 'Your name (optional)' : 'आपका नाम (वैकल्पिक)';
+  message.placeholder = en ? 'Write your experience...' : 'अपना अनुभव लिखें...';
+  send.textContent = en ? 'Send Feedback on WhatsApp' : 'WhatsApp पर अनुभव भेजें';
+  note.textContent = en
+    ? 'Your feedback will be published on the website only with your permission.'
+    : 'आपकी अनुमति के बाद ही आपका अनुभव वेबसाइट पर प्रकाशित किया जाएगा।';
+}
+
+langToggle.addEventListener('click', applyReviewLanguage);
+applyReviewLanguage();
+
+document.getElementById('review-send')?.addEventListener('click', () => {
+  const name = document.getElementById('review-name').value.trim();
+  const message = document.getElementById('review-message').value.trim();
+
+  if (!message) {
+    alert(getLang() === 'en' ? 'Please write your feedback first.' : 'कृपया पहले अपना अनुभव लिखें।');
+    return;
+  }
+
+  const text = `ASTRO SUMAN PANDIT Customer Feedback\nName: ${name || 'Not provided'}\nFeedback: ${message}`;
+  window.open('https://wa.me/918986034443?text=' + encodeURIComponent(text), '_blank');
+});
