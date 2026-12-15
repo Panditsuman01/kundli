@@ -129,7 +129,7 @@ function render(input) {
   host.innerHTML = renderResult(data, { print: PRINT });
   host.hidden = false;
   document.body.classList.add('ank-doc');
-  document.title = `अंक ज्योतिष फल — ${data.name.chaldean.text} | mybapuji.com`;
+  document.title = `अंक ज्योतिष फल — ${data.name.chaldean.text} | ASTRO SUMAN PANDIT`;
   wireResult();
   if (!PRINT) {
     const url = urlFor(input, false);
