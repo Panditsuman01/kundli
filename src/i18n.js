@@ -5,8 +5,8 @@
 const STRINGS = {
   hi: {
     'app.docTitle': 'कुंडली — जन्मपत्री',
-    'app.title': 'कुंडली',
-    'app.subtitle': 'वैदिक जन्मपत्री (बर्थ चार्ट)',
+    'app.title': 'ASTRO SUMAN PANDIT'
+    'app.subtitle': 'वैदिक ज्योतिष एवं जन्म कुंडली'
     'app.badge': '✨ 100% Free कुंडली — बिना साइन-अप',
     'lang.switchTo': 'English',
 
@@ -237,8 +237,8 @@ const STRINGS = {
 
   en: {
     'app.docTitle': 'Kundli — Birth Chart',
-    'app.title': 'Kundli',
-    'app.subtitle': 'Vedic Birth Chart',
+    'app.title': 'ASTRO SUMAN PANDIT'
+    'app.subtitle': 'Vedic Astrology & Birth Chart'
     'app.badge': '✨ 100% Free Kundli — no sign-up',
     'lang.switchTo': 'हिंदी',
 
