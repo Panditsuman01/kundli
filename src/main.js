@@ -491,4 +491,592 @@ function applyLanguage() {
 
   // Keep visible errors / summary in the current language as well.
   if (Object.keys(lastErrors).length > 0) showErrors(lastErrors)
-  if (lastValues) showSummary
+  if (lastValues) showSummary(lastValues, false)
+}
+
+// ---------------------------------------------------------------------------
+// Read the form (the shared validation rules live in src/birthvalidate.js —
+// one copy used by this page, /match/ and the homepage Kundli mini-widget)
+// ---------------------------------------------------------------------------
+function readForm() {
+  const raw = (id) => document.getElementById(id).value.trim()
+  const checkedGender = document.querySelector('input[name="gender"]:checked')
+  return {
+    name: raw('f-name'),
+    gender: checkedGender ? checkedGender.value : '',
+    day: raw('f-day'),
+    month: document.querySelector('input[name="month"]:checked')?.value ?? '',
+    year: raw('f-year'),
+    hour: raw('f-hour'),
+    minute: raw('f-minute'),
+    second: raw('f-second'),
+    offset: raw('f-offset'),
+    place: raw('f-place'),
+    selectedPlace,
+    manual: { lat: raw('f-lat'), lon: raw('f-lon'), tz: raw('f-tz') },
+  }
+}
+
+function showErrors(errors) {
+  document.querySelectorAll('.err').forEach((el) => {
+    el.textContent = ''
+  })
+  document.querySelectorAll('.has-error').forEach((el) => el.classList.remove('has-error'))
+
+  Object.entries(errors).forEach(([key, message]) => {
+    const errEl = document.getElementById(`err-${key}`)
+    if (!errEl) return
+    errEl.textContent = message
+    const field = errEl.closest('.field')
+    if (field) field.classList.add('has-error')
+  })
+}
+
+// ---------------------------------------------------------------------------
+// Summary card (temporary until real results arrive in phases 5–8)
+// ---------------------------------------------------------------------------
+function showSummary(values, scroll) {
+  const pad = (n) => String(n).padStart(2, '0')
+  const dateText = `${toInt(values.day)} ${t('month.' + toInt(values.month))} ${toInt(values.year)}`
+  const timeText = `${pad(toInt(values.hour))}:${pad(toInt(values.minute))}:${pad(values.second === '' ? 0 : toInt(values.second))}`
+
+  output.hidden = false
+  output.replaceChildren()
+
+  const card = document.createElement('div')
+  card.className = 'card summary'
+  if (values.kundli && !values.kundli.error) {
+    // Print/PDF letter-head: title + both site links inside a neat box.
+    const printHead = document.createElement('div')
+    printHead.className = 'print-only print-head'
+    const printTitle = document.createElement('p')
+    printTitle.className = 'print-title'
+    printTitle.textContent = 'कुंडली / Kundli'
+    const printLinks = document.createElement('p')
+    printLinks.className = 'print-links'
+    const siteLink = document.createElement('a')
+    siteLink.href = 'https://www.mybapuji.com'
+    siteLink.target = '_blank'
+    siteLink.rel = 'noopener'
+    siteLink.textContent = 'mybapuji.com'
+    const linksSep = document.createElement('span')
+    linksSep.className = 'print-links-sep'
+    linksSep.textContent = '·'
+    const kundliLink = document.createElement('a')
+    kundliLink.href = absoluteUrl(PAGES.kundli)
+    kundliLink.target = '_blank'
+    kundliLink.rel = 'noopener'
+    kundliLink.textContent = 'mybapuji.com/kundli/'
+    printLinks.append(siteLink, linksSep, kundliLink)
+    printHead.append(printTitle, printLinks)
+    card.append(printHead)
+  }
+
+  const heading = document.createElement('h2')
+  heading.className = 'summary-title'
+  heading.textContent = t('summary.title')
+  card.append(heading)
+
+  const list = document.createElement('dl')
+  const addRow = (label, value) => {
+    const dt = document.createElement('dt')
+    dt.textContent = label
+    const dd = document.createElement('dd')
+    dd.textContent = value
+    list.append(dt, dd)
+  }
+  addRow(t('summary.name'), values.name || '—')
+  addRow(t('summary.gender'), t(`gender.${values.gender}`))
+  addRow(t('summary.date'), dateText)
+  addRow(t('summary.time'), timeText)
+
+  // UTC conversion details (Phase 4).
+  const conv = values.converted
+  if (conv) {
+    let tzText
+    if (values.offset !== '') {
+      tzText = `${conv.offsetText} (${t('summary.manualOffset')})`
+    } else if (parseUtcOffset(conv.zone) !== null) {
+      tzText = `UTC${conv.offsetText}`
+    } else {
+      tzText = `${conv.zone} (UTC${conv.offsetText})`
+    }
+    addRow(t('summary.tz'), tzText)
+    const u = conv.utc
+    addRow(
+      t('summary.utc'),
+      `${u.day} ${t('month.' + u.month)} ${u.year}, ${pad(u.hour)}:${pad(u.minute)}:${pad(u.second)} UTC`
+    )
+  }
+
+  // Location row(s): the picked place if any, plus coordinates + timezone.
+  const place = values.selectedPlace
+  const placeLabel = place
+    ? [place.name, place.admin1, place.country].filter(Boolean).join(', ')
+    : values.place
+  addRow(t('summary.place'), placeLabel || '—')
+
+  const manualUsed =
+    values.manual && values.manual.lat !== '' && values.manual.lon !== '' && values.manual.tz !== ''
+  if (manualUsed) {
+    addRow(t('summary.coords'), `${values.manual.lat}, ${values.manual.lon} · ${values.manual.tz}`)
+  } else if (place) {
+    addRow(t('summary.coords'), `${place.latitude}, ${place.longitude} · ${place.timezone}`)
+  }
+  card.append(list)
+
+  // The calculated chart (Phase 5): lagna, ayanamsa + a compact planet list.
+  const kundli = values.kundli
+  if (kundli && !kundli.error) {
+    const asc = kundli.ascendant
+    addRow(t('summary.lagna'), `${rashiLabel(asc.rashi)} · ${formatDegMin(asc.degInSign)}`)
+    addRow(t('summary.ayanamsa'), formatDegMin(kundli.ayanamsa))
+
+    // Charts: D1 + Navamsa (D9) side by side, plus Bhava Chalit.
+    const chartWrap = document.createElement('div')
+    chartWrap.className = 'chart-wrap'
+    const toggleBar = document.createElement('div')
+    toggleBar.className = 'chart-toggle'
+    const northBtn = document.createElement('button')
+    northBtn.type = 'button'
+    northBtn.dataset.style = 'north'
+    northBtn.textContent = t('chart.north')
+    const southBtn = document.createElement('button')
+    southBtn.type = 'button'
+    southBtn.dataset.style = 'south'
+    southBtn.textContent = t('chart.south')
+    const chartGrid = document.createElement('div')
+    chartGrid.className = 'chart-grid'
+    const d9 = navamsaKundli(kundli)
+    const chalitFrame = chalitChartFrame(kundli)
+    const makeCell = (captionKey, build) => {
+      const cell = document.createElement('div')
+      cell.className = 'chart-cell'
+      const caption = document.createElement('p')
+      caption.className = 'chart-caption'
+      caption.textContent = t(captionKey)
+      const box = document.createElement('div')
+      box.className = 'chart-box'
+      box.append(build())
+      cell.append(caption, box)
+      return cell
+    }
+    const paintChart = () => {
+      const south = values.chartStyle === 'south'
+      chartGrid.replaceChildren()
+      chartGrid.append(
+        makeCell('chart.d1', () =>
+          south ? buildSouthChart(kundli, chartMeta(values), { varga: 'D1' }) : buildNorthChart(kundli, { varga: 'D1' })
+        ),
+        makeCell('chart.d9', () =>
+          south ? buildSouthChart(d9, chartMeta(values), { varga: 'D9' }) : buildNorthChart(d9, { varga: 'D9' })
+        )
+      )
+      if (chalitFrame) {
+        chartGrid.append(
+          makeCell('chart.chalit', () =>
+            buildNorthChart(chalitFrame, {
+              houseRashis: kundli.chalit.houseSigns,
+              ascMarker: false,
+              varga: 'CHALIT',
+            })
+          )
+        )
+      }
+      northBtn.classList.toggle('active', !south)
+      southBtn.classList.toggle('active', south)
+      northBtn.setAttribute('aria-pressed', String(!south))
+      southBtn.setAttribute('aria-pressed', String(south))
+    }
+    northBtn.addEventListener('click', () => {
+      values.chartStyle = 'north'
+      paintChart()
+    })
+    southBtn.addEventListener('click', () => {
+      values.chartStyle = 'south'
+      paintChart()
+    })
+    toggleBar.append(northBtn, southBtn)
+    chartWrap.append(toggleBar, chartGrid)
+    card.append(chartWrap)
+    paintChart()
+
+    // Full bilingual planet table (Phase 8).
+    const tableTitle = document.createElement('p')
+    tableTitle.className = 'kundli-table-title'
+    tableTitle.textContent = t('summary.planets')
+    const tableWrap = document.createElement('div')
+    tableWrap.className = 'table-wrap'
+    const table = document.createElement('table')
+    table.className = 'kundli-table planet-table'
+    const thead = document.createElement('thead')
+    const headerRow = document.createElement('tr')
+    for (const key of ['table.planet', 'table.rashi', 'table.degree', 'table.nakshatra', 'table.house', 'table.retro']) {
+      const th = document.createElement('th')
+      th.textContent = t(key)
+      headerRow.append(th)
+    }
+    thead.append(headerRow)
+    table.append(thead)
+    const tbody = document.createElement('tbody')
+    const addPlanetRow = (nameText, body) => {
+      const tr = document.createElement('tr')
+      const cells = [
+        nameText,
+        rashiLabel(body.rashi),
+        formatDegMinSec(body.degInSign),
+        `${nakshatraLabel(body.nakshatra)} · ${t('table.pada')} ${body.pada}`,
+        String(body.house),
+        body.retro ? t('k.retro') : '—',
+      ]
+      for (const cellText of cells) {
+        const td = document.createElement('td')
+        td.textContent = cellText
+        tr.append(td)
+      }
+      return tr
+    }
+    tbody.append(addPlanetRow(t('table.asc'), kundli.ascendant))
+    kundli.planets.forEach((p) => tbody.append(addPlanetRow(grahaLabel(p.key), p)))
+    table.append(tbody)
+    tableWrap.append(table)
+    card.append(tableTitle, tableWrap)
+
+    // Vimshottari Dasha (from the Moon's nakshatra).
+    const moon = kundli.planets.find((p) => p.key === 'moon')
+    if (moon && values.converted) {
+      const u = values.converted.utc
+      const birthMs = Date.UTC(u.year, u.month - 1, u.day, u.hour, u.minute, u.second)
+      const dasha = computeVimshottari(moon.longitude, birthMs)
+      const dashaTitle = document.createElement('p')
+      dashaTitle.className = 'kundli-table-title'
+      dashaTitle.textContent = t('summary.dasha')
+      const dashaWrap = document.createElement('div')
+      dashaWrap.className = 'table-wrap'
+      dashaWrap.append(dashaTable(dasha.mahadashas, dasha.currentIdx, t('dasha.md')))
+      const md = dasha.mahadashas[dasha.currentIdx]
+      const ad = dasha.antardashas[dasha.currentAdIdx]
+      const nowLine = document.createElement('p')
+      nowLine.className = 'note dasha-now'
+      nowLine.textContent = `${t('dasha.nowLine')}${grahaLabel(md.key)} ${t('dasha.md')} / ${grahaLabel(ad.key)} ${t('dasha.ad')} (${fmtDate(ad.toMs)} ${t('dasha.till')})`
+      const adTitle = document.createElement('p')
+      adTitle.className = 'kundli-table-title'
+      adTitle.textContent = `${t('dasha.ad')} — ${grahaLabel(md.key)} ${t('dasha.md')}`
+      const adWrap = document.createElement('div')
+      adWrap.className = 'table-wrap'
+      adWrap.append(dashaTable(dasha.antardashas, dasha.currentAdIdx, t('dasha.ad')))
+      const dashaBasis = document.createElement('p')
+      dashaBasis.className = 'note'
+      dashaBasis.textContent = t('dasha.basis')
+      card.append(dashaTitle, dashaWrap, nowLine, adTitle, adWrap, dashaBasis)
+    }
+
+    // फलादेश के params (तीनों PDF बटन इसी का इस्तेमाल करते हैं)
+    const phalCoords = resolveCoordinates(values)
+    const phalConv = computeConversion(values)
+
+    // Actions: PNG / Print / Copy details (Phase 8).
+    const actions = document.createElement('div')
+    actions.className = 'actions'
+    const actionMsg = document.createElement('p')
+    actionMsg.className = 'note'
+    actionMsg.setAttribute('aria-live', 'polite')
+    actionMsg.hidden = true
+    const pngBtn = document.createElement('button')
+    pngBtn.type = 'button'
+    pngBtn.className = 'secondary'
+    pngBtn.dataset.action = 'png'
+    pngBtn.textContent = t('btn.downloadPng')
+    pngBtn.addEventListener('click', () =>
+      downloadChartPng(values, () => {
+        actionMsg.textContent = t('msg.pngFailed')
+        actionMsg.hidden = false
+      })
+    )
+    const printBtn = document.createElement('button')
+    printBtn.type = 'button'
+    printBtn.className = 'secondary'
+    printBtn.dataset.action = 'print'
+    printBtn.textContent = t('btn.phalPdfSave')
+    // पहला बटन अब वही देता है जो बाक़ी दो: फलादेश सहित PDF (नई tab, print=1)
+    printBtn.addEventListener('click', () => {
+      if (phalCoords && phalConv) {
+        window.open(`${phalUrl(values, phalConv, phalCoords)}&print=1`, '_blank', 'noopener')
+      } else {
+        printChartOnly()
+      }
+    })
+    const copyBtn = document.createElement('button')
+    copyBtn.type = 'button'
+    copyBtn.className = 'secondary'
+    copyBtn.dataset.action = 'copy'
+    copyBtn.textContent = t('btn.copy')
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(buildDetailsText(values))
+        actionMsg.textContent = t('msg.copied')
+      } catch (err) {
+        console.error('Copy failed:', err)
+        actionMsg.textContent = t('msg.copyFailed')
+      }
+      actionMsg.hidden = false
+    })
+    const pdfHint = document.createElement('p')
+    pdfHint.className = 'note pdf-hint'
+    pdfHint.textContent = t('actions.pdfHint')
+    actions.append(pngBtn, printBtn, copyBtn, actionMsg, pdfHint)
+    card.append(actions)
+
+    // 📄 विस्तृत फलादेश (PDF) — नई tab में पूरा पराशरी फलादेश
+    if (phalCoords && phalConv) {
+      const phalBox = document.createElement('div')
+      phalBox.className = 'phal-cta'
+      const phalLink = document.createElement('a')
+      phalLink.className = 'phal-btn'
+      phalLink.dataset.action = 'phal'
+      phalLink.target = '_blank'
+      phalLink.rel = 'noopener'
+      phalLink.href = `${phalUrl(values, phalConv, phalCoords)}&print=1`
+      phalLink.textContent = t('btn.phal')
+      const phalHint = document.createElement('p')
+      phalHint.className = 'note phal-hint'
+      phalHint.textContent = t('phal.hint')
+      phalBox.append(phalLink, phalHint)
+      card.append(phalBox)
+    }
+  }
+
+  const note = document.createElement('p')
+  note.className = 'note summary-note'
+  if (values.kundliError) {
+    note.textContent = t('summary.engineError')
+  } else if (kundli && kundli.error === 'polar') {
+    note.textContent = t('err.polar')
+  } else if (values.kundliPending) {
+    note.textContent = t('summary.calculating')
+  } else {
+    note.textContent = t('summary.note')
+    note.classList.add('summary-note-ok') // print/PDF में यह लाइन छिपती है
+  }
+  card.append(note)
+
+  output.append(card)
+
+  // विस्तृत फलादेश — मौजूदा result के नीचे, screen-लगाव में (कोई ऊपरी हिस्सा नहीं बदलता)
+  const onlineCoords = resolveCoordinates(values)
+  const onlineConv = computeConversion(values)
+  if (onlineCoords && onlineConv && !values.kundliError) {
+    const host = document.createElement('section')
+    host.id = 'phal-online'
+    host.className = 'phal-online'
+    host.innerHTML = '<p class="po-note">विस्तृत फलादेश यहाँ खुलेगा…</p>'
+    output.append(host)
+    beginPhalOnline(host, values, onlineConv, onlineCoords)
+  }
+
+  // scrollIntoView is not available in every environment (e.g. test runners)
+  if (scroll && typeof output.scrollIntoView === 'function') {
+    output.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Events
+// ---------------------------------------------------------------------------
+langToggle.addEventListener('click', () => {
+  setLang(getLang() === 'hi' ? 'en' : 'hi')
+  applyLanguage()
+})
+
+function setNote(key) {
+  lastNoteKey = key
+  searchNote.hidden = !key
+  searchNote.textContent = key ? t(key) : ''
+}
+
+function displayName(place) {
+  return [place.name, place.admin1, place.country].filter(Boolean).join(', ')
+}
+
+function renderResults() {
+  resultsBox.replaceChildren()
+  resultsBox.hidden = lastResults.length === 0
+  lastResults.forEach((place) => {
+    const item = document.createElement('button')
+    item.type = 'button'
+    item.className = 'result-item' + (place === selectedPlace ? ' selected' : '')
+    item.textContent = displayName(place)
+    item.addEventListener('click', () => {
+      selectedPlace = place
+      setNote(null)
+      renderConfirm()
+      renderResults()
+      resultsBox.hidden = true // hide the suggestion list once picked
+    })
+    resultsBox.append(item)
+  })
+}
+
+function renderConfirm() {
+  placeConfirm.hidden = !selectedPlace
+  if (selectedPlace) {
+    const p = selectedPlace
+    placeConfirm.textContent =
+      `✔ ${t('search.selected')}: ${displayName(p)} · ${p.latitude}, ${p.longitude} · ${p.timezone}`
+  }
+}
+
+async function runSearch() {
+  const query = placeInput.value.trim()
+  if (!query) {
+    setNote('search.enterName')
+    return
+  }
+
+  // Small cooldown between identical searches — polite to the free API.
+  const now = Date.now()
+  if (query === lastSearch.query && now - lastSearch.at < 300) return
+  lastSearch = { at: now, query }
+
+  searchBtn.disabled = true
+  setNote('search.busy')
+  try {
+    lastResults = await searchPlace(query, 8)
+    if (lastResults.length === 0) {
+      resultsBox.hidden = true
+      setNote('search.none')
+    } else {
+      setNote(null)
+      renderResults()
+    }
+  } catch (err) {
+    console.error(err)
+    resultsBox.hidden = true
+    setNote('search.error')
+  } finally {
+    searchBtn.disabled = false
+  }
+}
+
+searchBtn.addEventListener('click', runSearch)
+
+// Enter in the place field runs the search (instead of submitting the form).
+placeInput.addEventListener('keydown', (event) => {
+  if (event.key === 'Enter') {
+    event.preventDefault()
+    runSearch()
+  }
+})
+
+// Editing the place text invalidates a previously picked place.
+placeInput.addEventListener('input', () => {
+  if (selectedPlace) {
+    selectedPlace = null
+    renderConfirm()
+  }
+})
+
+// The full submit journey (validate → convert → show → calculate). Shared by
+// the form's own submit button and by the URL pre-fill auto-run below, so a
+// link from the homepage widget takes exactly the same path as a manual submit.
+async function submitForm() {
+  const values = readForm()
+  const errors = validateBirth(values)
+  lastErrors = errors
+  showErrors(errors)
+
+  if (Object.keys(errors).length > 0) {
+    lastValues = null
+    output.hidden = true
+    if (errors.manual) manualBox.open = true // make sure the error is visible
+    const firstInvalid = form.querySelector('.has-error input, .has-error select')
+    if (firstInvalid) firstInvalid.focus()
+    return
+  }
+
+  values.converted = computeConversion(values)
+  values.kundli = null
+  values.kundliPending = true
+  lastValues = values
+  showSummary(values, true)
+
+  // The chart itself: loads the WASM engine on first use, then calculates.
+  try {
+    const swe = await ensureEphemeris()
+    const coords = resolveCoordinates(values)
+    if (coords && values.converted) {
+      values.kundli = computeKundli(swe, {
+        utc: values.converted.utc,
+        ...coords,
+        nodeType: 'mean',
+      })
+    }
+  } catch (err) {
+    console.error('Chart calculation failed:', err)
+    swePromise = null // allow a retry on the next attempt
+    values.kundliError = true
+  } finally {
+    values.kundliPending = false
+    if (lastValues === values) showSummary(values, false)
+  }
+}
+
+form.addEventListener('submit', (event) => {
+  event.preventDefault()
+  submitForm()
+})
+
+// ---------------------------------------------------------------------------
+// URL pre-fill — one-click links from the homepage Kundli widget, e.g.
+//   /?name=…&gender=…&day=…&month=…&year=…&hour=…&min=…&sec=…
+//    &place=…&lat=…&lng=…&tz=…   (full list in src/prefill.js)
+// Fills whatever arrived; the caller (Start, below) then auto-runs the
+// calculation when all required values are present and valid. A plain visit
+// without parameters changes nothing at all.
+// ---------------------------------------------------------------------------
+function applyBirthPrefill(parsed) {
+  const setVal = (id, value) => {
+    if (value !== '') document.getElementById(id).value = value
+  }
+  setVal('f-name', parsed.name)
+  if (parsed.gender) {
+    const el = document.querySelector(`input[name="gender"][value="${parsed.gender}"]`)
+    if (el) el.checked = true
+  }
+  if (parsed.month) {
+    const el = document.querySelector(`input[name="month"][value="${parsed.month}"]`)
+    if (el) el.checked = true
+  }
+  setVal('f-day', parsed.day)
+  setVal('f-year', parsed.year)
+  setVal('f-hour', parsed.hour)
+  setVal('f-minute', parsed.minute)
+  setVal('f-second', parsed.second)
+
+  // A place arrived as a picked search result: name + coordinates + timezone.
+  const lat = Number(parsed.lat)
+  const lng = Number(parsed.lng)
+  if (parsed.place && parsed.lat !== '' && parsed.lng !== '' && parsed.tz && Number.isFinite(lat) && Number.isFinite(lng)) {
+    setVal('f-place', parsed.place)
+    selectedPlace = { name: parsed.place, latitude: lat, longitude: lng, timezone: parsed.tz }
+    renderConfirm()
+  } else if (parsed.place) {
+    setVal('f-place', parsed.place)
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Start
+// ---------------------------------------------------------------------------
+// URL pre-fill first (an English link should render English from the start).
+const prefill = parseBirthParams(window.location.search)
+if (prefill.lang) setLang(prefill.lang)
+
+buildMonthChips()
+applyLanguage()
+
+if (prefill.any) {
+  applyBirthPrefill(prefill)
+  // Auto-run only when every required value arrived — nothing left to type.
+  if (Object.keys(validateBirth(readForm())).length === 0) submitForm()
+}
