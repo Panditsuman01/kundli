@@ -22,7 +22,7 @@ const page = (p) => fileURLToPath(new URL(p, import.meta.url))
 //   /kundli-assets/wasm/swisseph.wasm   <- '../wasm/' from the chunk above
 //   /kundli-assets/fonts/*.woff2
 export default defineConfig({
-  base: base: '/kundli/',
+  base:'/kundli/',
 
   build: {
     // Bundles land in kundli-assets/js/ (see the note above about the WASM).
