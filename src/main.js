@@ -554,19 +554,10 @@ function showSummary(values, scroll) {
     printTitle.textContent = 'कुंडली / Kundli'
     const printLinks = document.createElement('p')
     printLinks.className = 'print-links'
-    const siteLink = document.createElement('a')
-    siteLink.href = 'https://www.mybapuji.com'
-    siteLink.target = '_blank'
-    siteLink.rel = 'noopener'
-    siteLink.textContent = 'mybapuji.com'
-    const linksSep = document.createElement('span')
-    linksSep.className = 'print-links-sep'
-    linksSep.textContent = '·'
-    const kundliLink = document.createElement('a')
-    kundliLink.href = absoluteUrl(PAGES.kundli)
-    kundliLink.target = '_blank'
-    kundliLink.rel = 'noopener'
-    kundliLink.textContent = 'mybapuji.com/kundli/'
+    siteLink.href = 'https://panditsuman01.github.io/kundli/'
+siteLink.textContent = 'ASTRO SUMAN PANDIT'
+
+kundliLink.textContent = 'ASTRO SUMAN PANDIT - जन्म कुंडली'
     printLinks.append(siteLink, linksSep, kundliLink)
     printHead.append(printTitle, printLinks)
     card.append(printHead)
