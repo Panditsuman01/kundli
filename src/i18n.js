@@ -237,8 +237,8 @@ const STRINGS = {
 
   en: {
     'app.docTitle': 'Kundli — Birth Chart',
-    'app.title': 'ASTRO SUMAN PANDIT'
-    'app.subtitle': 'Vedic Astrology & Birth Chart'
+    'app.title': 'ASTRO SUMAN PANDIT',
+'app.subtitle': 'Vedic Astrology & Birth Chart',
     'app.badge': '✨ 100% Free Kundli — no sign-up',
     'lang.switchTo': 'हिंदी',
 
