@@ -1320,3 +1320,18 @@ langToggle.addEventListener('click', applyCustomWebsiteLanguage);
 
 // पहली बार वेबसाइट खुलने पर सही भाषा दिखाएँ।
 applyCustomWebsiteLanguage();
+function applyTopMenuLanguage() {
+  const english = getLang() === 'en';
+  const links = document.querySelectorAll('.mb-strip .mb-link');
+
+  const labels = english
+    ? ['Home', 'Birth Kundli', 'Vedic Astrology']
+    : ['होम', 'जन्म कुंडली', 'वैदिक ज्योतिष'];
+
+  links.forEach((link, i) => {
+    if (labels[i]) link.textContent = labels[i];
+  });
+}
+
+langToggle.addEventListener('click', applyTopMenuLanguage);
+applyTopMenuLanguage();
