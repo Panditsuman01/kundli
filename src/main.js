@@ -387,7 +387,7 @@ function phalQuery(values, conversion, coords) {
   return q
 }
 function phalUrl(values, conversion, coords) {
-  return `../kundli-phal/?${phalQuery(values, conversion, coords).toString()}`
+  return `/kundli/phal/?${phalQuery(values, conversion, coords).toString()}`
 }
 // पुरानी सिर्फ़-कुंडली छपाई — अब किसी बटन से नहीं जुड़ी (टास्क 06-ख), पर code बचा है
 function printChartOnly() {
