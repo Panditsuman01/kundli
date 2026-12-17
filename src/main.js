@@ -166,8 +166,8 @@ app.innerHTML = (appMode ? '' : mybapujiStripHTML()) + `
         <div class="field">
           <span class="group-label" data-i18n="form.dob"></span>
           <div class="mini">
-            <span class="mini-label" data-i18n="date.month"></span>
-            <div id="f-month" class="chips"></div>
+            <label for="f-month-select" data-i18n="date.month"></label>
+<select id="f-month-select" class="premium-select"></select>
           </div>
           <div class="row-2">
             <div class="mini">
