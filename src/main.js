@@ -184,27 +184,27 @@ app.innerHTML = (appMode ? '' : mybapujiStripHTML()) + `
 
         <div class="field">
           <span class="group-label"><span data-i18n="form.tob"></span> <span class="muted" data-i18n="form.tobNote"></span></span>
-          <div class="row-3">
-            <div class="mini">
-              <label for="f-hour" data-i18n="time.hour"></label>
-              <select id="f-hour" class="premium-select"></select>
-            </div>
-            <div class="mini">
-  <label for="f-period">AM / PM</label>
-  <select id="f-period">
-    <option value="AM">AM</option>
-    <option value="PM">PM</option>
-  </select>
+          <div class="row-3 premium-time">
+  <div class="mini">
+    <label for="f-hour" data-i18n="time.hour"></label>
+    <select id="f-hour" class="premium-select"></select>
+  </div>
+  <div class="mini">
+    <label for="f-minute" data-i18n="time.minute"></label>
+    <select id="f-minute" class="premium-select"></select>
+  </div>
+  <div class="mini">
+    <label for="f-second" data-i18n="time.second"></label>
+    <select id="f-second" class="premium-select"></select>
+  </div>
+  <div class="mini">
+    <label for="f-period">AM / PM</label>
+    <select id="f-period">
+      <option value="AM">AM</option>
+      <option value="PM">PM</option>
+    </select>
+  </div>
 </div>
-            <div class="mini">
-              <label for="f-minute" data-i18n="time.minute"></label>
-              <select id="f-minute" class="premium-select"></select>
-            </div>
-            <div class="mini">
-              <label for="f-second" data-i18n="time.second"></label>
-              <select id="f-second" class="premium-select"></select>
-            </div>
-          </div>
           <p class="err" id="err-time" aria-live="polite"></p>
         </div>
 
