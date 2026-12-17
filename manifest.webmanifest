@@ -1,1 +1,22 @@
 
+{
+  "id": "/kundli/?app=1",
+  "name": "ASTRO SUMAN PANDIT",
+  "short_name": "Astro Suman",
+  "description": "वैदिक जन्म कुंडली और ज्योतिष रिपोर्ट",
+  "lang": "hi",
+  "start_url": "/kundli/?app=1",
+  "scope": "/kundli/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7eedc",
+  "theme_color": "#702719",
+  "icons": [
+    {
+      "src": "/kundli/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
