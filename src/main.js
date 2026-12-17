@@ -101,7 +101,7 @@ app.innerHTML = (appMode ? '' : mybapujiStripHTML()) + `
           <div class="row-3">
             <div class="mini">
               <label for="f-hour" data-i18n="time.hour"></label>
-              <input id="f-hour" type="number" inputmode="numeric" min="0" max="23" placeholder="0–23" />
+              <input id="f-hour" type="number" inputmode="numeric" min="1" max="12" placeholder="1–12" />
             </div>
             <div class="mini">
               <label for="f-minute" data-i18n="time.minute"></label>
