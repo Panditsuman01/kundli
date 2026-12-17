@@ -599,7 +599,7 @@ function updateMonthLabels() {
     if (i > 0) option.textContent = months()[i - 1];
   });
 }
-
+function applyLanguage() {
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     el.textContent = t(el.dataset.i18n)
   })
@@ -628,7 +628,7 @@ function readForm() {
     name: raw('f-name'),
     gender: checkedGender ? checkedGender.value : '',
     day: raw('f-day'),
-    month: document.querySelector('input[name="month"]:checked')?.value ?? '',
+    month: raw('f-month-select'),
     year: raw('f-year'),
     hour: raw('f-hour') === '' ? '' : String((Number(raw('f-hour')) % 12) + (document.getElementById('f-period').value === 'PM' ? 12 : 0)),
     minute: raw('f-minute'),
