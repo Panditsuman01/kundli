@@ -212,3 +212,12 @@ languageSelect.addEventListener("change", (event) => {
 const savedLanguage = localStorage.getItem("asp-language") || "hi";
 applyLanguage(savedLanguage);
   
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker
+      .register("./sw.js")
+      .catch((error) => {
+        console.error("Service Worker registration failed:", error);
+      });
+  });
+}
