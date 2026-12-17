@@ -32,6 +32,10 @@ jobs:
 
       - name: Build
         run: npm run build
+              - name: Copy Astro Suman App
+        run: |
+          mkdir -p dist/app
+          cp -R app/. dist/app/
 
       - name: Upload
         uses: actions/upload-pages-artifact@v3
