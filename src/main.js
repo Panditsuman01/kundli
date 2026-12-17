@@ -1058,7 +1058,11 @@ function applyBirthPrefill(parsed) {
   }
   setVal('f-day', parsed.day)
   setVal('f-year', parsed.year)
-  setVal('f-hour', parsed.hour)
+  if (parsed.hour !== '') {
+  const hour24 = Number(parsed.hour)
+  setVal('f-hour', String(hour24 % 12 || 12))
+  document.getElementById('f-period').value = hour24 >= 12 ? 'PM' : 'AM'
+}
   setVal('f-minute', parsed.minute)
   setVal('f-second', parsed.second)
 
