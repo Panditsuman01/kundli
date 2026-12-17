@@ -614,14 +614,13 @@ document.getElementById('f-minute').addEventListener('change', () => {
   const next = document.getElementById('f-second');
   next.focus();
   next.click();
+
 });
-  
-  next.click();
-});
-  document.getElementById('f-second').addEventListener('change', () => {
-    document.getElementById('f-period').focus();
+    document.getElementById('f-second').addEventListener('change', () => {
+    const next = document.getElementById('f-period');
+    next.focus();
+    next.click();
   });
-}
 
 function updateMonthLabels() {
   const el = document.getElementById('f-month-select');
