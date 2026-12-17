@@ -1,1 +1,24 @@
 
+{
+  "id": "./",
+  "name": "ASTRO SUMAN PANDIT",
+  "short_name": "Astro Suman",
+  "description": "Multilingual Vedic Astrology App",
+  "lang": "hi",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#101c36",
+  "theme_color": "#101c36",
+  "categories": ["lifestyle", "education"],
+  "icons": [
+    {
+      "src": "../favicon.png",
+      "sizes": "any",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
+
