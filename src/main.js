@@ -604,23 +604,26 @@ function buildMonthChips() {
 
   document.getElementById('f-second').value = '0';
 
+  
   document.getElementById('f-hour').addEventListener('change', () => {
-  const next = document.getElementById('f-minute');
-  next.focus();
-  next.click();
-});
+    const next = document.getElementById('f-minute');
+    next.focus();
+    next.click();
+  });
 
-document.getElementById('f-minute').addEventListener('change', () => {
-  const next = document.getElementById('f-second');
-  next.focus();
-  next.click();
+  document.getElementById('f-minute').addEventListener('change', () => {
+    const next = document.getElementById('f-second');
+    next.focus();
+    next.click();
+  });
 
-});
-    document.getElementById('f-second').addEventListener('change', () => {
+  document.getElementById('f-second').addEventListener('change', () => {
     const next = document.getElementById('f-period');
     next.focus();
     next.click();
   });
+}
+
 
 function updateMonthLabels() {
   const el = document.getElementById('f-month-select');
