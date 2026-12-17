@@ -1,15 +1,14 @@
 
-const CACHE_NAME = 'astro-suman-pwa-v4';
+const CACHE_NAME = 'astro-suman-pwa-v5';
 
 const APP_SHELL = [
   '/kundli/',
   '/kundli/?app=1',
   '/kundli/manifest.webmanifest',
-  '/kundli/astro-suman-pandit-icon-512.png',
-  '/kundli/asp-icon-192.png'
+  '/kundli/astro-suman-pandit-icon-192.png',
+  '/kundli/astro-suman-pandit-icon-512-new.png'
 ];
 
-// Install Service Worker
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(async (cache) => {
@@ -18,11 +17,9 @@ self.addEventListener('install', (event) => {
       );
     })
   );
-
   self.skipWaiting();
 });
 
-// Activate Service Worker
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) =>
@@ -36,16 +33,13 @@ self.addEventListener('activate', (event) => {
       )
     )
   );
-
   self.clients.claim();
 });
 
-// Handle Network Requests
 self.addEventListener('fetch', (event) => {
   if (event.request.method !== 'GET') return;
 
   const url = new URL(event.request.url);
-
   if (url.origin !== self.location.origin) return;
 
   event.respondWith(
@@ -53,21 +47,15 @@ self.addEventListener('fetch', (event) => {
       .then((response) => {
         if (response && response.status === 200) {
           const copy = response.clone();
-
           caches.open(CACHE_NAME).then((cache) => {
             cache.put(event.request, copy);
           });
         }
-
         return response;
       })
       .catch(async () => {
         const cached = await caches.match(event.request);
-
-        if (cached) return cached;
-
-        return caches.match('/kundli/');
+        return cached || caches.match('/kundli/');
       })
   );
 });
-
