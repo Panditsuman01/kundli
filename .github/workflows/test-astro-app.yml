@@ -1,0 +1,46 @@
+
+name: Test Astro Suman App
+
+on:
+  push:
+    branches:
+      - feature/astro-suman-pwa-phase1
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build website
+        run: npm run build
+
+      - name: Copy Astro Suman App
+        run: |
+          mkdir -p dist/app
+          cp -R app/. dist/app/
+
+      - name: Verify app files
+        run: |
+          test -f dist/app/index.html
+          test -f dist/app/app.js
+          test -f dist/app/app.css
+          test -f dist/app/sw.js
+          test -f dist/app/manifest.webmanifest
+          echo "Astro Suman App build test passed!"
+          
