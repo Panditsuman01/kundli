@@ -615,10 +615,7 @@ document.getElementById('f-minute').addEventListener('change', () => {
   next.focus();
   next.click();
 });
-
-document.getElementById('f-second').addEventListener('change', () => {
-  const next = document.getElementById('f-period');
-  next.focus();
+  
   next.click();
 });
   document.getElementById('f-second').addEventListener('change', () => {
