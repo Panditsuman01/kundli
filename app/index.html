@@ -5,97 +5,121 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#101c36">
-  <meta name="description" content="ASTRO SUMAN PANDIT - Vedic Astrology, Kundli, Panchang and Numerology.">
+  <meta name="description" content="ASTRO SUMAN PANDIT - Multilingual Vedic Astrology Platform">
   <title>ASTRO SUMAN PANDIT</title>
   <link rel="manifest" href="./manifest.webmanifest">
   <link rel="stylesheet" href="./app.css">
 </head>
 <body>
 
-  <header class="topbar">
-    <div class="logo">ॐ</div>
-    <div>
-      <small>VEDIC ASTROLOGY</small>
-      <h1>ASTRO SUMAN <span>PANDIT</span></h1>
-    </div>
-    <button id="languageToggle">EN</button>
-  </header>
+<header class="topbar">
+  <div class="logo">ॐ</div>
+  <div>
+    <small>VEDIC ASTROLOGY</small>
+    <h1>ASTRO SUMAN <span>PANDIT</span></h1>
+  </div>
 
-  <main>
-    <section class="hero">
-      <p data-hi="आपकी ज्योतिषीय यात्रा में स्वागत है"
-         data-en="WELCOME TO YOUR ASTROLOGY JOURNEY">
-        आपकी ज्योतिषीय यात्रा में स्वागत है
-      </p>
+  <select id="languageToggle" aria-label="Select language">
+    <option value="hi">हिंदी</option>
+    <option value="en">English</option>
+    <option value="as">অসমীয়া</option>
+    <option value="bn">বাংলা</option>
+    <option value="brx">बड़ो</option>
+    <option value="doi">डोगरी</option>
+    <option value="gu">ગુજરાતી</option>
+    <option value="kn">ಕನ್ನಡ</option>
+    <option value="ks">कॉशुर</option>
+    <option value="kok">कोंकणी</option>
+    <option value="mai">मैथिली</option>
+    <option value="ml">മലയാളം</option>
+    <option value="mni">মৈতৈলোন্</option>
+    <option value="mr">मराठी</option>
+    <option value="ne">नेपाली</option>
+    <option value="or">ଓଡ଼ିଆ</option>
+    <option value="pa">ਪੰਜਾਬੀ</option>
+    <option value="sa">संस्कृतम्</option>
+    <option value="sat">संताली</option>
+    <option value="sd">سنڌي</option>
+    <option value="ta">தமிழ்</option>
+    <option value="te">తెలుగు</option>
+    <option value="ur">اردو</option>
+    <option value="bho">भोजपुरी</option>
+  </select>
+</header>
 
-      <h2>
-        <span data-hi="सितारों को समझें।"
-              data-en="Understand the stars.">सितारों को समझें।</span>
-        <strong data-hi="खुद को जानें।"
-                data-en="Discover yourself.">खुद को जानें।</strong>
-      </h2>
+<main>
 
-      <p data-hi="जन्म कुंडली, पंचांग और वैदिक ज्योतिष के टूल्स एक ही जगह।"
-         data-en="Kundli, Panchang and Vedic astrology tools in one place.">
-        जन्म कुंडली, पंचांग और वैदिक ज्योतिष के टूल्स एक ही जगह।
-      </p>
+<section class="hero">
+  <p data-i18n="welcome">आपकी ज्योतिषीय यात्रा में स्वागत है</p>
 
-      <a class="gold-button" href="../">
-        <span data-hi="कुंडली बनाएं" data-en="Create Kundli">कुंडली बनाएं</span> ↗
-      </a>
-    </section>
+  <h2>
+    <span data-i18n="headline1">सितारों को समझें।</span>
+    <strong data-i18n="headline2">खुद को जानें।</strong>
+  </h2>
 
-    <section class="tools">
-      <p class="section-label" data-hi="हमारी सेवाएँ" data-en="OUR SERVICES">हमारी सेवाएँ</p>
-      <h2 data-hi="ज्योतिष टूल्स" data-en="Astrology Tools">ज्योतिष टूल्स</h2>
+  <p data-i18n="description">
+    जन्म कुंडली, पंचांग और वैदिक ज्योतिष के टूल्स एक ही जगह।
+  </p>
 
-      <div class="tool-grid">
-        <a class="tool-card" href="../">
-          <span>☷</span>
-          <h3 data-hi="जन्म कुंडली" data-en="Birth Kundli">जन्म कुंडली</h3>
-          <p data-hi="अपनी जन्मपत्री बनाएं" data-en="Generate your birth chart">अपनी जन्मपत्री बनाएं</p>
-        </a>
+  <a class="gold-button" href="../">
+    <span data-i18n="create">कुंडली बनाएं</span> ↗
+  </a>
+</section>
 
-        <a class="tool-card" href="../match/">
-          <span>♡</span>
-          <h3 data-hi="कुंडली मिलान" data-en="Kundli Matching">कुंडली मिलान</h3>
-          <p data-hi="36 गुण मिलान" data-en="36-point compatibility">36 गुण मिलान</p>
-        </a>
+<section class="tools">
 
-        <a class="tool-card" href="../panchang/">
-          <span>☀</span>
-          <h3 data-hi="पंचांग" data-en="Panchang">पंचांग</h3>
-          <p data-hi="तिथि और नक्षत्र" data-en="Tithi and Nakshatra">तिथि और नक्षत्र</p>
-        </a>
+  <p class="section-label" data-i18n="services">हमारी सेवाएँ</p>
+  <h2 data-i18n="tools">ज्योतिष टूल्स</h2>
 
-        <a class="tool-card" href="../bnn/">
-          <span>✧</span>
-          <h3 data-hi="BNN चार्ट" data-en="BNN Chart">BNN चार्ट</h3>
-          <p data-hi="भृगु नंदी नाड़ी" data-en="Bhrigu Nandi Nadi">भृगु नंदी नाड़ी</p>
-        </a>
+  <div class="tool-grid">
 
-        <a class="tool-card" href="../ank/">
-          <span>№</span>
-          <h3 data-hi="अंक ज्योतिष" data-en="Numerology">अंक ज्योतिष</h3>
-          <p data-hi="मूलांक और भाग्यांक" data-en="Birth and destiny numbers">मूलांक और भाग्यांक</p>
-        </a>
+    <a class="tool-card" href="../">
+      <span>☷</span>
+      <h3 data-i18n="kundli">जन्म कुंडली</h3>
+      <p data-i18n="kundli_desc">अपनी जन्मपत्री बनाएं</p>
+    </a>
 
-        <a class="tool-card">
-          <span>✦</span>
-          <h3 data-hi="ज्योतिष परामर्श" data-en="Astrologer Consultation">ज्योतिष परामर्श</h3>
-          <p data-hi="जल्द उपलब्ध होगा" data-en="Coming soon">जल्द उपलब्ध होगा</p>
-        </a>
-      </div>
-    </section>
+    <a class="tool-card" href="../match/">
+      <span>♡</span>
+      <h3 data-i18n="matching">कुंडली मिलान</h3>
+      <p data-i18n="matching_desc">36 गुण मिलान</p>
+    </a>
 
-    <footer>
-      <div>ॐ</div>
-      <h3>ASTRO SUMAN PANDIT</h3>
-      <p>SHRADDHA • KNOWLEDGE • GUIDANCE</p>
-    </footer>
-  </main>
+    <a class="tool-card" href="../panchang/">
+      <span>☀</span>
+      <h3 data-i18n="panchang">पंचांग</h3>
+      <p data-i18n="panchang_desc">तिथि और नक्षत्र</p>
+    </a>
 
-  <script src="./app.js" defer></script>
+    <a class="tool-card" href="../bnn/">
+      <span>✧</span>
+      <h3 data-i18n="bnn">BNN चार्ट</h3>
+      <p data-i18n="bnn_desc">भृगु नंदी नाड़ी</p>
+    </a>
+
+    <a class="tool-card" href="../ank/">
+      <span>№</span>
+      <h3 data-i18n="numerology">अंक ज्योतिष</h3>
+      <p data-i18n="numerology_desc">मूलांक और भाग्यांक</p>
+    </a>
+
+    <a class="tool-card" href="mailto:astrosumanpandit@gmail.com">
+      <span>✦</span>
+      <h3 data-i18n="consultation">ज्योतिष परामर्श</h3>
+      <p data-i18n="coming">जल्द उपलब्ध होगा</p>
+    </a>
+
+  </div>
+</section>
+
+<footer>
+  <div>ॐ</div>
+  <h3>ASTRO SUMAN PANDIT</h3>
+  <p>SHRADDHA • KNOWLEDGE • GUIDANCE</p>
+</footer>
+
+</main>
+
+<script src="./app.js" defer></script>
 </body>
 </html>
-
