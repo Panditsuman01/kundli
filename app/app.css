@@ -1,1 +1,201 @@
 
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap');
+
+:root {
+  --navy: #101c36;
+  --navy-light: #1b2b49;
+  --gold: #d4af61;
+  --gold-light: #f0d99f;
+  --cream: #f7f3ea;
+  --muted: #b9c1d0;
+  --border: rgba(212,175,97,.25);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+  background: var(--navy);
+}
+
+body {
+  margin: 0;
+  color: var(--cream);
+  background: radial-gradient(ellipse at top, #26395d, var(--navy) 65%);
+  font-family: 'Noto Sans Devanagari', sans-serif;
+  line-height: 1.6;
+}
+
+.topbar {
+  max-width: 760px;
+  margin: auto;
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--gold);
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--gold-light);
+  font-size: 27px;
+}
+
+.topbar small {
+  color: var(--gold);
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.topbar h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 17px;
+  margin: 0;
+  letter-spacing: 1px;
+}
+
+.topbar h1 span {
+  color: var(--gold-light);
+}
+
+#languageToggle {
+  margin-left: auto;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  color: var(--gold-light);
+  background: transparent;
+  font-weight: bold;
+}
+
+main {
+  max-width: 760px;
+  margin: auto;
+  padding: 0 20px;
+}
+
+.hero {
+  text-align: center;
+  padding: 55px 10px 40px;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero > p:first-child,
+.section-label {
+  color: var(--gold);
+  font-size: 11px;
+  letter-spacing: 1.5px;
+}
+
+.hero h2 {
+  font-size: clamp(29px, 7vw, 43px);
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+.hero h2 strong {
+  display: block;
+  color: var(--gold-light);
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.gold-button {
+  display: inline-block;
+  margin-top: 15px;
+  padding: 12px 23px;
+  border-radius: 30px;
+  background: linear-gradient(135deg, var(--gold-light), var(--gold));
+  color: var(--navy);
+  font-size: 13px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.tools {
+  padding: 30px 0;
+}
+
+.tools > h2 {
+  font-size: 22px;
+  margin-top: 5px;
+}
+
+.tool-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.tool-card {
+  min-height: 145px;
+  padding: 15px;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  background: linear-gradient(145deg, #ffffff10, #ffffff03);
+  text-decoration: none;
+  color: var(--cream);
+  transition: transform .2s, border-color .2s;
+}
+
+.tool-card:active {
+  transform: scale(.97);
+}
+
+.tool-card > span {
+  display: block;
+  color: var(--gold-light);
+  font-size: 25px;
+}
+
+.tool-card h3 {
+  font-size: 14px;
+  margin: 8px 0 3px;
+}
+
+.tool-card p {
+  font-size: 10px;
+  color: var(--muted);
+  margin: 0;
+}
+
+footer {
+  text-align: center;
+  padding: 25px 10px;
+  border-top: 1px solid var(--border);
+  color: var(--gold-light);
+}
+
+footer > div {
+  font-size: 24px;
+}
+
+footer h3 {
+  font-family: 'Cormorant Garamond', serif;
+  letter-spacing: 2px;
+  font-size: 16px;
+}
+
+footer p {
+  color: var(--muted);
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+@media (min-width: 600px) {
+  .tool-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  }
+
