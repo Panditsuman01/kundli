@@ -33,7 +33,7 @@ if (appMode) {
     body.kundli-app-mode .site-header { margin-bottom: 12px; }
     body.kundli-app-mode .app-back-link { display: inline-block; margin-top: 8px; color: #8a4b12; text-decoration: none; font-weight: 600; }
     body.kundli-app-mode #output { margin-top: 18px; }
-  `/* ASTRO SUMAN PANDIT MOBILE KUNDLI DESIGN */
+  /* ASTRO SUMAN PANDIT MOBILE KUNDLI DESIGN */
 body.kundli-app-mode .wrap {
   max-width: 720px;
   padding: 10px 14px 28px;
