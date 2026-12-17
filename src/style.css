@@ -1475,3 +1475,124 @@ details.manual[open] summary {
 .phal-btn:hover,.phal-btn:focus{background:#d96a08;color:#fff}
 .phal-cta .phal-hint{margin:8px 0 0;font-size:13px;color:#6b7280}
 @media print{.phal-cta{display:none}}
+/* ==========================================
+   ASTRO SUMAN PANDIT
+   TRADITIONAL VEDIC ASTROLOGY THEME
+   ========================================== */
+
+body.kundli-app-mode {
+  --saffron: #a94712;
+  --saffron-dark: #6f2415;
+  --saffron-soft: #f8ead0;
+  --border: #d9b978;
+  --input-border: #c9a66a;
+  --bg: #f6edda;
+  --card: #fffaf0;
+  --ink: #392116;
+  --muted: #806b55;
+
+  background:
+    radial-gradient(
+      ellipse at top,
+      rgba(224,183,104,.22),
+      transparent 55%
+    ),
+    #f6edda;
+
+  color: var(--ink);
+}
+
+body.kundli-app-mode .site-header {
+  padding: 16px 14px;
+  border: 1px solid #d9b978;
+  border-radius: 16px;
+  background: linear-gradient(135deg, #fff8e8, #f0d9a9);
+  box-shadow: 0 5px 18px rgba(92,48,20,.10);
+}
+
+body.kundli-app-mode .site-header h1 {
+  color: #6f2415;
+  font-family: Georgia, 'Noto Sans Devanagari', serif;
+  letter-spacing: .02em;
+  font-size: 1.45rem;
+}
+
+body.kundli-app-mode .site-header .sub {
+  color: #76543a;
+}
+
+body.kundli-app-mode .app-back-link {
+  color: #7b2d18;
+}
+
+body.kundli-app-mode #kundli-form {
+  background: linear-gradient(180deg, #fffdf7, #fff7e8);
+  border: 1.5px solid #d5b16d;
+  border-radius: 18px;
+  box-shadow: 0 8px 26px rgba(88,47,19,.11);
+}
+
+body.kundli-app-mode #kundli-form .form-heading {
+  color: #702719;
+  padding-bottom: 10px;
+  border-bottom: 1px solid #e5cf9f;
+  font-size: 1.15rem;
+}
+
+body.kundli-app-mode #kundli-form label,
+body.kundli-app-mode #kundli-form legend,
+body.kundli-app-mode #kundli-form .group-label {
+  color: #55311e;
+}
+
+body.kundli-app-mode #kundli-form input,
+body.kundli-app-mode #kundli-form select {
+  background-color: #fffdf8;
+  color: #392116;
+  border: 1.5px solid #c9a66a;
+  border-radius: 10px;
+}
+
+body.kundli-app-mode #kundli-form input:focus,
+body.kundli-app-mode #kundli-form select:focus {
+  outline-color: #a94712;
+  border-color: #8a351b;
+  box-shadow: 0 0 0 3px rgba(169,71,18,.12);
+}
+
+body.kundli-app-mode #kundli-form .radio-row label:has(input:checked) {
+  background: #f5e3bf;
+  border-color: #a94712;
+}
+
+body.kundli-app-mode #kundli-form button.primary {
+  background: linear-gradient(135deg, #8a2f1b, #bd681b);
+  border: 1px solid #8a2f1b;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(111,36,21,.18);
+  letter-spacing: .01em;
+}
+
+body.kundli-app-mode #kundli-form button.primary:hover {
+  background: linear-gradient(135deg, #702719, #a94712);
+}
+
+body.kundli-app-mode #output .card,
+body.kundli-app-mode #output .summary {
+  background: #fffaf0;
+  border-color: #d9b978;
+  border-radius: 16px;
+}
+
+body.kundli-app-mode #output .kundli-table th {
+  background: #f3e2bd;
+  color: #6f2415;
+}
+
+body.kundli-app-mode #output .chart-box svg {
+  background: #fffaf0;
+  border-color: #d9b978;
+  border-radius: 14px;
+}
+
+/* END TRADITIONAL THEME */
