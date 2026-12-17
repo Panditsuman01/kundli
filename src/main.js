@@ -5,35 +5,55 @@ import { t, getLang, setLang, months, rashiLabel, grahaLabel, nakshatraLabel, mo
 import { searchPlace } from './geocode.js'
 import { parseBirthParams } from './prefill.js'
 import { validateBirth } from './birthvalidate.js'
-import { formatUtcOffset, parseUtcOffset, wallTimeToUtc } from './timeutil.js'
+import { parseUtcOffset, wallTimeToUtc } from './timeutil.js'
 import { computeKundli, initEphemeris, navamsaKundli, computeVimshottari } from './astro.js'
 import { buildNorthChart, buildSouthChart } from './charts.js'
 import { mybapujiStripHTML } from './mybapuji-strip.js'
 import { attachTimezoneAutofill } from './tzauto.js'
-import { PAGES, absoluteUrl } from './pages.js'
+import { PAGES } from './pages.js'
 
 // Where the public source code lives — confirmed/adjusted when the GitHub
 // repo is created (deploy phase).
 const SOURCE_URL = 'https://github.com/vasant22/kundli'
 
 const app = document.querySelector('#app')
+const appMode = new URLSearchParams(window.location.search).get('app') === '1'
+
+if (appMode) {
+  document.body.classList.add('kundli-app-mode')
+  const appStyle = document.createElement('style')
+  appStyle.textContent = `
+    body.kundli-app-mode .mb-strip,
+    body.kundli-app-mode .site-nav,
+    body.kundli-app-mode .free-badge,
+    body.kundli-app-mode .site-footer,
+    body.kundli-app-mode .offset-mini,
+    body.kundli-app-mode #err-offset { display: none !important; }
+    body.kundli-app-mode .wrap { max-width: 760px; padding-top: 12px; }
+    body.kundli-app-mode .site-header { margin-bottom: 12px; }
+    body.kundli-app-mode .app-back-link { display: inline-block; margin-top: 8px; color: #8a4b12; text-decoration: none; font-weight: 600; }
+    body.kundli-app-mode #output { margin-top: 18px; }
+  `
+  document.head.append(appStyle)
+}
 
 // ---------------------------------------------------------------------------
 // App shell — header + form + output area
 // ---------------------------------------------------------------------------
-app.innerHTML = mybapujiStripHTML() + `
+app.innerHTML = (appMode ? '' : mybapujiStripHTML()) + `
   <div class="wrap">
     <header class="site-header">
       <div>
         <h1 data-i18n="app.title"></h1>
         <p class="sub" data-i18n="app.subtitle"></p>
         <p class="free-badge" data-i18n="app.badge"></p>
+        ${appMode ? '<a class="app-back-link" href="/kundli/">← मुख्य वेबसाइट</a>' : `
         <nav class="site-nav">
           <a href="${PAGES.kundli}" class="active" data-i18n="nav.home"></a>
           <a href="${PAGES.match}" data-i18n="nav.match"></a>
           <a href="${PAGES.panchang}" data-i18n="nav.panchang"></a>
           <a href="${PAGES.bnn}" data-i18n="nav.bnn"></a>
-        </nav>
+        </nav>`}
       </div>
       <button id="lang-toggle" class="lang-toggle" type="button"></button>
     </header>
@@ -93,12 +113,6 @@ app.innerHTML = mybapujiStripHTML() + `
             </div>
           </div>
           <p class="err" id="err-time" aria-live="polite"></p>
-          <div class="mini offset-mini">
-            <label for="f-offset" data-i18n="time.offset"></label>
-            <input id="f-offset" type="text" placeholder="+05:30" />
-            <p class="note" data-i18n="time.offsetHint"></p>
-          </div>
-          <p class="err" id="err-offset" aria-live="polite"></p>
         </div>
 
         <div class="field">
@@ -221,9 +235,8 @@ function formatDegMinSec(deg) {
   return `${d}°${String(m).padStart(2, '0')}'${String(s).padStart(2, '0')}"`
 }
 
-// Where will the birth time be converted from? (override > picked place > manual tz)
+// Birth timezone is inferred from the selected birth place; manual timezone is fallback.
 function resolveZone(values) {
-  if (values.offset !== '') return values.offset
   if (values.selectedPlace && values.selectedPlace.timezone) return values.selectedPlace.timezone
   if (values.manual.tz !== '') return values.manual.tz
   return null
@@ -510,7 +523,7 @@ function readForm() {
     hour: raw('f-hour'),
     minute: raw('f-minute'),
     second: raw('f-second'),
-    offset: raw('f-offset'),
+    offset: '',
     place: raw('f-place'),
     selectedPlace,
     manual: { lat: raw('f-lat'), lon: raw('f-lon'), tz: raw('f-tz') },
@@ -585,9 +598,7 @@ kundliLink.textContent = 'ASTRO SUMAN PANDIT - जन्म कुंडली'
   const conv = values.converted
   if (conv) {
     let tzText
-    if (values.offset !== '') {
-      tzText = `${conv.offsetText} (${t('summary.manualOffset')})`
-    } else if (parseUtcOffset(conv.zone) !== null) {
+    if (parseUtcOffset(conv.zone) !== null) {
       tzText = `UTC${conv.offsetText}`
     } else {
       tzText = `${conv.zone} (UTC${conv.offsetText})`
@@ -1071,6 +1082,7 @@ if (prefill.any) {
   // Auto-run only when every required value arrived — nothing left to type.
   if (Object.keys(validateBirth(readForm())).length === 0) submitForm()
 }
+if (!appMode) {
 // ASTRO SUMAN PANDIT - Booking Services
 const bookingServices = [
   ["Online Basic Birth Kundli", "Free"],
@@ -1384,3 +1396,5 @@ document.getElementById('review-send')?.addEventListener('click', () => {
   const text = `ASTRO SUMAN PANDIT Customer Feedback\nName: ${name || 'Not provided'}\nFeedback: ${message}`;
   window.open('https://wa.me/918986034443?text=' + encodeURIComponent(text), '_blank');
 });
+
+}
