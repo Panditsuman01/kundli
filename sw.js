@@ -1,11 +1,12 @@
 
-const CACHE_NAME = 'astro-suman-pwa-v1';
+const CACHE_NAME = 'astro-suman-pwa-v2';
 
 const APP_SHELL = [
   '/kundli/',
   '/kundli/?app=1',
   '/kundli/manifest.webmanifest',
-  '/kundli/icon.svg'
+  '/kundli/astro-suman-pandit-icon-512.png',
+  '/kundli/asp-icon-192.png'
 ];
 
 self.addEventListener('install', (event) => {
@@ -20,7 +21,7 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((keys) =>
       Promise.all(
         keys
-          .filter((key) => key !== CACHE_NAME)
+          .filter((key) => key.startsWith('astro-suman-pwa-') && key !== CACHE_NAME)
           .map((key) => caches.delete(key))
       )
     )
@@ -52,4 +53,3 @@ self.addEventListener('fetch', (event) => {
       )
   );
 });
-
