@@ -13,13 +13,13 @@
   "theme_color": "#061a45",
   "icons": [
     {
-      "src": "/kundli/asp-icon-192.png",
+      "src": "/kundli/astro-suman-pandit-icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
       "purpose": "any"
     },
     {
-      "src": "/kundli/astro-suman-pandit-icon-512.png",
+      "src": "/kundli/astro-suman-pandit-icon-512-new.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any"
