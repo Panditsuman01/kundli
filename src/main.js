@@ -120,9 +120,9 @@ body.kundli-app-mode #kundli-form .group-label {
     width: 100%;
   }
 }
-  document.head.append(appStyle)
+  `
+document.head.append(appStyle)
 }
-
 // ---------------------------------------------------------------------------
 // App shell — header + form + output area
 // ---------------------------------------------------------------------------
