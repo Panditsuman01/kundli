@@ -9,14 +9,14 @@
   "scope": "/kundli/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#f7eedc",
-  "theme_color": "#702719",
+  "background_color": "#020b25",
+  "theme_color": "#061a45",
   "icons": [
     {
-      "src": "/kundli/icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "src": "/kundli/astro-suman-pandit-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
     }
   ]
 }
