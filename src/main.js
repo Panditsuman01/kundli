@@ -574,11 +574,33 @@ function buildMonthChips() {
   };
 
   fill('f-month-select', Array.from({length: 12}, (_, i) => i + 1), 'महीना चुनें');
-  fill('f-day', Array.from({length: 31}, (_, i) => i + 1), 'दिन चुनें');
   fill('f-year', Array.from({length: 227}, (_, i) => 2026 - i), 'वर्ष चुनें');
+  fill('f-day', Array.from({length: 31}, (_, i) => i + 1), 'दिन चुनें');
   fill('f-hour', Array.from({length: 12}, (_, i) => i + 1), 'Hour');
   fill('f-minute', Array.from({length: 60}, (_, i) => i), 'Minute');
   fill('f-second', Array.from({length: 60}, (_, i) => i), 'Second');
+
+  const month = document.getElementById('f-month-select');
+  const year = document.getElementById('f-year');
+  const day = document.getElementById('f-day');
+
+  function updateDays() {
+    const m = Number(month.value);
+    const y = Number(year.value);
+    if (!m || !y) return;
+
+    const oldDay = Number(day.value);
+    const total = new Date(y, m, 0).getDate();
+
+    fill('f-day', Array.from({length: total}, (_, i) => i + 1), 'दिन चुनें');
+
+    if (oldDay >= 1 && oldDay <= total) {
+      day.value = String(oldDay);
+    }
+  }
+
+  month.addEventListener('change', updateDays);
+  year.addEventListener('change', updateDays);
 
   document.getElementById('f-second').value = '0';
 
