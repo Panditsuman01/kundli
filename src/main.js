@@ -33,7 +33,93 @@ if (appMode) {
     body.kundli-app-mode .site-header { margin-bottom: 12px; }
     body.kundli-app-mode .app-back-link { display: inline-block; margin-top: 8px; color: #8a4b12; text-decoration: none; font-weight: 600; }
     body.kundli-app-mode #output { margin-top: 18px; }
-  `
+  `/* ASTRO SUMAN PANDIT MOBILE KUNDLI DESIGN */
+body.kundli-app-mode .wrap {
+  max-width: 720px;
+  padding: 10px 14px 28px;
+}
+
+body.kundli-app-mode .site-header {
+  margin-bottom: 10px;
+  padding: 8px 4px;
+}
+
+body.kundli-app-mode .site-header h1 {
+  margin: 0;
+  color: #984b08;
+  font-size: 1.35rem;
+}
+
+body.kundli-app-mode .site-header .sub {
+  margin: 2px 0;
+  font-size: .82rem;
+}
+
+body.kundli-app-mode #kundli-form {
+  max-width: 100%;
+  padding: 18px 14px;
+  border: 1px solid #f0dcc4;
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(90,50,10,.06);
+}
+
+body.kundli-app-mode #kundli-form .form-heading {
+  color: #984b08;
+  margin-bottom: 14px;
+}
+
+body.kundli-app-mode #kundli-form fieldset.field {
+  display: none !important;
+}
+
+body.kundli-app-mode #kundli-form > div.field:nth-of-type(2),
+body.kundli-app-mode #kundli-form > div.field:nth-of-type(3) {
+  display: inline-block;
+  vertical-align: top;
+  width: 49%;
+}
+
+body.kundli-app-mode #kundli-form > div.field:nth-of-type(2) {
+  margin-right: 1%;
+}
+
+body.kundli-app-mode #kundli-form input,
+body.kundli-app-mode #kundli-form select {
+  min-height: 44px;
+  border: 1.5px solid #d9a15d;
+  border-radius: 7px;
+  font-size: .96rem;
+}
+
+body.kundli-app-mode #kundli-form .search-row {
+  display: flex;
+  gap: 8px;
+}
+
+body.kundli-app-mode #kundli-form .search-row input {
+  min-width: 0;
+  flex: 1;
+}
+
+body.kundli-app-mode #kundli-form button.primary {
+  width: 100%;
+  min-height: 50px;
+  margin-top: 16px;
+  border-radius: 8px;
+  background: #ed7900;
+  font-size: 1.08rem;
+}
+
+body.kundli-app-mode #kundli-form .group-label {
+  font-weight: 700;
+}
+
+@media (max-width: 520px) {
+  body.kundli-app-mode #kundli-form > div.field:nth-of-type(2),
+  body.kundli-app-mode #kundli-form > div.field:nth-of-type(3) {
+    width: 100%;
+  }
+}
   document.head.append(appStyle)
 }
 
