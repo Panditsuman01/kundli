@@ -104,6 +104,13 @@ app.innerHTML = (appMode ? '' : mybapujiStripHTML()) + `
               <input id="f-hour" type="number" inputmode="numeric" min="1" max="12" placeholder="1–12" />
             </div>
             <div class="mini">
+  <label for="f-period">AM / PM</label>
+  <select id="f-period">
+    <option value="AM">AM</option>
+    <option value="PM">PM</option>
+  </select>
+</div>
+            <div class="mini">
               <label for="f-minute" data-i18n="time.minute"></label>
               <input id="f-minute" type="number" inputmode="numeric" min="0" max="59" placeholder="0–59" />
             </div>
