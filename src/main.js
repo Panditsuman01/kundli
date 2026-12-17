@@ -660,12 +660,17 @@ function showSummary(values, scroll) {
     printTitle.textContent = 'कुंडली / Kundli'
     const printLinks = document.createElement('p')
     printLinks.className = 'print-links'
-    siteLink.href = 'https://panditsuman01.github.io/kundli/'
+    const siteLink = document.createElement('a')
+siteLink.href = 'https://panditsuman01.github.io/kundli/'
 siteLink.textContent = 'ASTRO SUMAN PANDIT'
 
+const linksSep = document.createTextNode(' · ')
+
+const kundliLink = document.createElement('a')
+kundliLink.href = 'https://panditsuman01.github.io/kundli/'
 kundliLink.textContent = 'ASTRO SUMAN PANDIT - जन्म कुंडली'
-    printLinks.append(siteLink, linksSep, kundliLink)
-    printHead.append(printTitle, printLinks)
+
+printLinks.append(siteLink, linksSep, kundliLink)
     card.append(printHead)
   }
 
