@@ -1161,8 +1161,8 @@ function applyBirthPrefill(parsed) {
     if (el) el.checked = true
   }
   if (parsed.month) {
-    const el = document.querySelector(`input[name="month"][value="${parsed.month}"]`)
-    if (el) el.checked = true
+  document.getElementById('f-month-select').value = parsed.month
+}
   }
   setVal('f-day', parsed.day)
   setVal('f-year', parsed.year)
