@@ -172,7 +172,7 @@ app.innerHTML = (appMode ? '' : mybapujiStripHTML()) + `
           <div class="row-2">
             <div class="mini">
               <label for="f-day" data-i18n="date.day"></label>
-              <input id="f-day" type="number" inputmode="numeric" min="1" max="31" placeholder="1–31" />
+              <select id="f-day" class="premium-select"></select>
             </div>
             <div class="mini">
               <label for="f-year" data-i18n="date.year"></label>
