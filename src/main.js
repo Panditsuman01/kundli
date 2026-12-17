@@ -556,32 +556,49 @@ function buildDetailsText(values) {
 // ---------------------------------------------------------------------------
 // 12 month chips (a radio group) — easier to tap on phones than a dropdown.
 function buildMonthChips() {
-  const wrap = document.querySelector('#f-month')
-  wrap.replaceChildren()
-  months().forEach((name, i) => {
-    const label = document.createElement('label')
-    const input = document.createElement('input')
-    input.type = 'radio'
-    input.name = 'month'
-    input.value = String(i + 1)
-    const span = document.createElement('span')
-    span.textContent = name
-    label.append(input, span)
-    wrap.append(label)
-  })
+  const fill = (id, values, placeholder) => {
+    const el = document.getElementById(id);
+    el.replaceChildren();
+
+    const first = document.createElement('option');
+    first.value = '';
+    first.textContent = placeholder;
+    el.append(first);
+
+    values.forEach(value => {
+      const option = document.createElement('option');
+      option.value = String(value);
+      option.textContent = String(value).padStart(2, '0');
+      el.append(option);
+    });
+  };
+
+  fill('f-month-select', Array.from({length: 12}, (_, i) => i + 1), 'महीना चुनें');
+  fill('f-day', Array.from({length: 31}, (_, i) => i + 1), 'दिन चुनें');
+  fill('f-year', Array.from({length: 227}, (_, i) => 2026 - i), 'वर्ष चुनें');
+  fill('f-hour', Array.from({length: 12}, (_, i) => i + 1), 'Hour');
+  fill('f-minute', Array.from({length: 60}, (_, i) => i), 'Minute');
+  fill('f-second', Array.from({length: 60}, (_, i) => i), 'Second');
+
+  document.getElementById('f-second').value = '0';
+
+  document.getElementById('f-hour').addEventListener('change', () => {
+    document.getElementById('f-minute').focus();
+  });
+  document.getElementById('f-minute').addEventListener('change', () => {
+    document.getElementById('f-second').focus();
+  });
+  document.getElementById('f-second').addEventListener('change', () => {
+    document.getElementById('f-period').focus();
+  });
 }
 
-// Re-label the chips in the current language (the chosen month is kept).
 function updateMonthLabels() {
-  const names = months()
-  document.querySelectorAll('#f-month label span').forEach((span, i) => {
-    span.textContent = names[i]
-  })
+  const el = document.getElementById('f-month-select');
+  [...el.options].forEach((option, i) => {
+    if (i > 0) option.textContent = months()[i - 1];
+  });
 }
-
-function applyLanguage() {
-  document.documentElement.lang = getLang()
-  document.title = t('app.docTitle')
 
   document.querySelectorAll('[data-i18n]').forEach((el) => {
     el.textContent = t(el.dataset.i18n)
