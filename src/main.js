@@ -527,7 +527,7 @@ function readForm() {
     day: raw('f-day'),
     month: document.querySelector('input[name="month"]:checked')?.value ?? '',
     year: raw('f-year'),
-    hour: raw('f-hour'),
+    hour: raw('f-hour') === '' ? '' : String((Number(raw('f-hour')) % 12) + (document.getElementById('f-period').value === 'PM' ? 12 : 0)),
     minute: raw('f-minute'),
     second: raw('f-second'),
     offset: '',
