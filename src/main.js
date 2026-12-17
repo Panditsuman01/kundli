@@ -69,7 +69,7 @@ body.kundli-app-mode #kundli-form .form-heading {
 }
 
 body.kundli-app-mode #kundli-form fieldset.field {
-  display: none !important;
+  display: block !important;
 }
 
 body.kundli-app-mode #kundli-form > div.field:nth-of-type(2),
