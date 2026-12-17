@@ -1163,7 +1163,7 @@ function applyBirthPrefill(parsed) {
   if (parsed.month) {
   document.getElementById('f-month-select').value = parsed.month
 }
-  }
+  
   setVal('f-day', parsed.day)
   setVal('f-year', parsed.year)
   if (parsed.hour !== '') {
