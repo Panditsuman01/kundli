@@ -1596,3 +1596,153 @@ body.kundli-app-mode #output .chart-box svg {
 }
 
 /* END TRADITIONAL THEME */
+/* ==========================================
+   ASTRO SUMAN PANDIT
+   TRADITIONAL KUNDLI RESULT DESIGN
+   ========================================== */
+
+body.kundli-app-mode #output {
+  scroll-margin-top: 14px;
+}
+
+body.kundli-app-mode #output .summary {
+  padding: 18px 14px 20px;
+  border: 1.5px solid #d9b978;
+  background: linear-gradient(180deg, #fffdf7, #fff7e8);
+  box-shadow: 0 8px 24px rgba(88,47,19,.09);
+}
+
+body.kundli-app-mode #output .summary-title {
+  color: #702719;
+  font-size: 1.25rem;
+  padding-bottom: 10px;
+  margin-bottom: 12px;
+  border-bottom: 1px solid #e5cf9f;
+}
+
+body.kundli-app-mode #output .summary dl {
+  display: grid;
+  grid-template-columns: minmax(105px, .8fr) minmax(0, 1.4fr);
+  gap: 0;
+  margin: 0 0 16px;
+  overflow: hidden;
+  border: 1px solid #ead8b5;
+  border-radius: 12px;
+  background: #fffdf8;
+}
+
+body.kundli-app-mode #output .summary dl dt,
+body.kundli-app-mode #output .summary dl dd {
+  padding: 9px 10px;
+  border-bottom: 1px solid #f0e4cd;
+  overflow-wrap: anywhere;
+}
+
+body.kundli-app-mode #output .summary dl dt {
+  color: #76543a;
+  font-weight: 600;
+  background: #f8eedb;
+}
+
+body.kundli-app-mode #output .summary dl dd {
+  color: #392116;
+  font-weight: 650;
+}
+
+body.kundli-app-mode #output .chart-wrap {
+  margin: 18px 0;
+  padding: 14px 10px;
+  border: 1px solid #dfc58f;
+  border-radius: 16px;
+  background: #fffaf0;
+}
+
+body.kundli-app-mode #output .chart-toggle button {
+  border-color: #a94712;
+  color: #7b2d18;
+  background: #fffdf8;
+  font-weight: 650;
+}
+
+body.kundli-app-mode #output .chart-toggle button.active {
+  color: #fff;
+  background: linear-gradient(135deg, #7b2d18, #bd681b);
+  border-color: #7b2d18;
+}
+
+body.kundli-app-mode #output .chart-caption {
+  color: #702719;
+  font-weight: 750;
+  padding: 7px;
+  border: 1px solid #ead8b5;
+  border-radius: 9px 9px 0 0;
+  background: #f8eedb;
+}
+
+body.kundli-app-mode #output .chart-box svg {
+  border: 1px solid #dfc58f;
+  border-radius: 0 0 12px 12px;
+  padding: 10px;
+}
+
+body.kundli-app-mode #output .kundli-table-title {
+  color: #702719;
+  font-size: 1.05rem;
+  margin: 18px 0 9px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid #dfc58f;
+}
+
+body.kundli-app-mode #output .table-wrap {
+  border: 1px solid #dfc58f;
+  border-radius: 12px;
+  background: #fffdf8;
+}
+
+body.kundli-app-mode #output .kundli-table {
+  margin: 0;
+  color: #392116;
+}
+
+body.kundli-app-mode #output .kundli-table th {
+  background: #f1dfb9;
+  color: #6f2415;
+  font-weight: 750;
+}
+
+body.kundli-app-mode #output .kundli-table tbody tr:nth-child(even) {
+  background: #fbf3e4;
+}
+
+body.kundli-app-mode #output .dasha-table tr.current td {
+  background: #f3dfb5;
+  color: #6f2415;
+  font-weight: 750;
+}
+
+@media (max-width: 520px) {
+  body.kundli-app-mode #output .summary dl {
+    grid-template-columns: minmax(94px, .85fr) minmax(0, 1.15fr);
+  }
+
+  body.kundli-app-mode #output .summary dl dt,
+  body.kundli-app-mode #output .summary dl dd {
+    padding: 8px 7px;
+    font-size: .88rem;
+  }
+
+  body.kundli-app-mode #output .chart-wrap {
+    padding: 10px 7px;
+  }
+
+  body.kundli-app-mode #output .chart-toggle {
+    gap: 7px;
+  }
+
+  body.kundli-app-mode #output .chart-toggle button {
+    padding: 9px 5px;
+    font-size: .86rem;
+  }
+}
+
+/* END TRADITIONAL RESULT DESIGN */
