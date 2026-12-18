@@ -33,11 +33,19 @@ jobs:
       - name: Build website
         run: npm run build
 
-      - name: Install Capacitor
-        run: npm install --no-save @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7
+      - name: Install Capacitor and Assets
+        run: npm install --no-save @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/assets@3
 
       - name: Generate Android project
         run: npx cap add android
+
+      - name: Prepare app logo
+        run: |
+          mkdir -p assets
+          cp astro-suman-pandit-icon-512.png assets/icon.png
+
+      - name: Generate Android app icon
+        run: npx capacitor-assets generate --android
 
       - name: Sync Android project
         run: npx cap sync android
@@ -53,4 +61,3 @@ jobs:
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 14
-          
