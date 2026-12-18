@@ -1,1 +1,18 @@
 
+{
+  "appId": "com.astrosumanpandit.kundli",
+  "appName": "ASTRO SUMAN PANDIT",
+  "webDir": "dist",
+  "server": {
+    "url": "https://panditsuman01.github.io/kundli/?app=1",
+    "cleartext": false,
+    "allowNavigation": [
+      "panditsuman01.github.io",
+      "open-meteo.com"
+    ]
+  },
+  "android": {
+    "allowMixedContent": false
+  }
+}
+
