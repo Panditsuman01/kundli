@@ -326,6 +326,11 @@ document.querySelector('#asp-open-kundli')?.addEventListener('click', event => {
   document.querySelector('#asp-home').hidden = true
   form.scrollIntoView({ behavior: 'smooth' })
 })
+document.querySelector('#asp-back-home')?.addEventListener('click', () => {
+  form.hidden = true
+  document.querySelector('#asp-home').hidden = false
+  window.scrollTo({ top: 0, behavior: 'smooth' })
+})
 const langToggle = document.querySelector('#lang-toggle')
 const searchBtn = document.querySelector('#search-btn')
 const searchNote = document.querySelector('#search-note')
