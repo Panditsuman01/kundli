@@ -178,18 +178,18 @@ app.innerHTML = (appMode ? '' : mybapujiStripHTML()) + `
     <section id="asp-home" style="padding:12px 0">
       <h2 data-i18n="home.title">आपका ज्योतिष संसार 🙏</h2>
       <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;text-align:center">
-        <a href="#kundli-form">✧<br>कुंडली</a>
-        <a href="${PAGES.match}">♥<br>कुंडली मिलान</a>
-        <a href="#asp-home">♎<br>राशिफल</a>
-        <a href="#asp-home">🔮<br>फलादेश</a>
-        <a href="#asp-home">💼<br>करियर</a>
-        <a href="#asp-home">💍<br>विवाह</a>
-        <a href="${PAGES.panchang}">📅<br>पंचांग</a>
-        <a href="#asp-home">◷<br>मुहूर्त</a>
-        <a href="#asp-home">☼<br>ग्रह गोचर</a>
-        <a href="#asp-home">☾<br>महादशा</a>
-        <a href="#asp-home">🔢<br>अंक ज्योतिष</a>
-        <a href="${PAGES.bnn}">✦<br>BNN</a>
+        <a href="#kundli-form">✧<br><span data-i18n="home.kundli">कुंडली</span></a>
+<a href="${PAGES.match}">♥<br><span data-i18n="home.match">कुंडली मिलान</span></a>
+<a href="#asp-home">♎<br><span data-i18n="home.horoscope">राशिफल</span></a>
+<a href="#asp-home">🔮<br><span data-i18n="home.prediction">फलादेश</span></a>
+<a href="#asp-home">💼<br><span data-i18n="home.career">करियर</span></a>
+<a href="#asp-home">💍<br><span data-i18n="home.marriage">विवाह</span></a>
+<a href="${PAGES.panchang}">📅<br><span data-i18n="home.panchang">पंचांग</span></a>
+<a href="#asp-home">◷<br><span data-i18n="home.muhurat">मुहूर्त</span></a>
+<a href="#asp-home">☼<br><span data-i18n="home.transit">ग्रह गोचर</span></a>
+<a href="#asp-home">☾<br><span data-i18n="home.dasha">महादशा</span></a>
+<a href="#asp-home">🔢<br><span data-i18n="home.numerology">अंक ज्योतिष</span></a>
+<a href="${PAGES.bnn}">✦<br><span data-i18n="home.bnn">BNN</span></a>
       </div>
     </section>
     ` : ''}
