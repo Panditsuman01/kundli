@@ -344,7 +344,33 @@ menuButton?.addEventListener('click', () => {
     menuOverlay.classList.toggle('show', !!isOpen)
   }
 })
+const languageLink = sideMenu?.querySelector('a[href="#asp-language"]')
+const languageDialog = document.querySelector('#asp-language-dialog')
+const languageSelect = document.querySelector('#asp-language-select')
 
+getSupportedLanguages().forEach(item => {
+  const option = document.createElement('option')
+  option.value = item.code
+  option.textContent = item.name
+  languageSelect.appendChild(option)
+})
+
+languageLink?.addEventListener('click', event => {
+  event.preventDefault()
+  closeSideMenu()
+  languageSelect.value = getLang()
+  languageDialog.hidden = false
+})
+
+document.querySelector('#asp-language-save')?.addEventListener('click', () => {
+  setLang(languageSelect.value)
+  languageDialog.hidden = true
+  applyLanguage()
+})
+
+document.querySelector('#asp-language-cancel')?.addEventListener('click', () => {
+  languageDialog.hidden = true
+})
 menuOverlay?.addEventListener('click', closeSideMenu)
 
 sideMenu?.querySelectorAll('a').forEach(link => {
