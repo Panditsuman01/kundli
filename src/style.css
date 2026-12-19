@@ -1744,5 +1744,111 @@ body.kundli-app-mode #output .dasha-table tr.current td {
     font-size: .86rem;
   }
 }
+/* ASTRO SUMAN PANDIT HOME DASHBOARD */
+body.kundli-app-mode .site-header {
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:12px 5px;
+  border-bottom:1px solid #eee;
+}
 
-/* END TRADITIONAL RESULT DESIGN */
+body.kundli-app-mode .asp-menu {
+  position:relative;
+  flex-shrink:0;
+}
+
+body.kundli-app-mode .asp-menu summary {
+  list-style:none;
+  cursor:pointer;
+  font-size:30px;
+  color:#17233d;
+  padding:4px 9px;
+}
+
+body.kundli-app-mode .asp-menu summary::-webkit-details-marker {
+  display:none;
+}
+
+body.kundli-app-mode .asp-menu-panel {
+  position:absolute;
+  top:48px;
+  left:0;
+  width:min(290px,85vw);
+  max-height:75vh;
+  overflow-y:auto;
+  z-index:9999;
+  background:#fff;
+  border-radius:14px;
+  box-shadow:0 8px 30px #0003;
+  padding:12px;
+}
+
+body.kundli-app-mode .asp-menu-panel h2 {
+  color:#9a681e;
+  font-size:17px;
+  padding:10px;
+}
+
+body.kundli-app-mode .asp-menu-panel a {
+  display:block;
+  padding:12px 10px;
+  color:#222;
+  text-decoration:none;
+  border-bottom:1px solid #eee;
+  font-weight:600;
+}
+
+body.kundli-app-mode .asp-home {
+  padding:12px 0 25px;
+}
+
+body.kundli-app-mode .asp-home h2 {
+  color:#18233a;
+  font-size:21px;
+  margin:12px 0 18px;
+}
+
+body.kundli-app-mode .asp-home > div[style*="grid"] {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:12px 6px;
+}
+
+body.kundli-app-mode .asp-home > div[style*="grid"] a {
+  min-height:95px;
+  padding:12px 2px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:7px;
+  border:1px solid #f1e6d5;
+  border-radius:12px;
+  background:#fff;
+  color:#252525;
+  text-align:center;
+  text-decoration:none;
+  font-size:12px;
+  font-weight:700;
+  box-shadow:0 2px 7px #0000000b;
+}
+
+body.kundli-app-mode .asp-home > div[style*="grid"] a:first-line {
+  color:#e77b08;
+}
+
+body.kundli-app-mode #asp-home + main {
+  margin-top:12px;
+}
+
+body.kundli-app-mode .asp-menu-panel a:active,
+body.kundli-app-mode .asp-home a:active {
+  background:#fff4df;
+}
+
+@media(max-width:420px) {
+  body.kundli-app-mode .asp-home > div[style*="grid"] {
+    gap:8px 5px;
+  }
+}
