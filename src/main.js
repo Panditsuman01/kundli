@@ -360,14 +360,13 @@ languageLink?.addEventListener('click', event => {
   languageDialog.hidden = false
 })
 
-document.querySelector('#asp-language-save')?.addEventListener('click', () => {
+languageSelect?.addEventListener('change', () => {
   setLang(languageSelect.value)
   languageDialog.hidden = true
   applyLanguage()
-})
-
-document.querySelector('#asp-language-cancel')?.addEventListener('click', () => {
-  languageDialog.hidden = true
+  applyCustomWebsiteLanguage()
+  applyTopMenuLanguage()
+  applyReviewLanguage()
 })
 menuOverlay?.addEventListener('click', closeSideMenu)
 
