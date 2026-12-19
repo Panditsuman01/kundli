@@ -176,7 +176,7 @@ app.innerHTML = (appMode ? '' : mybapujiStripHTML()) + `
 
     ${appMode ? `
     <section id="asp-home" style="padding:12px 0">
-      <h2>आपका ज्योतिष संसार 🙏</h2>
+      <h2 data-i18n="home.title">आपका ज्योतिष संसार 🙏</h2>
       <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;text-align:center">
         <a href="#kundli-form">✧<br>कुंडली</a>
         <a href="${PAGES.match}">♥<br>कुंडली मिलान</a>
