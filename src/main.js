@@ -1277,6 +1277,7 @@ async function submitForm() {
     values.kundliError = true
   } finally {
     if (values.kundli && !values.kundliError) saveCurrentKundli(values)
+    renderSavedKundlis()
     values.kundliPending = false
     if (lastValues === values) showSummary(values, false)
   }
