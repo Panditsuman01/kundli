@@ -562,7 +562,6 @@ export function setLang(next) {
     localStorage.setItem('asp-language', next)
   }
 }
-}
 
 // t('some.key') -> string in the active language
 export function t(key) {
