@@ -317,6 +317,12 @@ app.innerHTML = (appMode ? '' : mybapujiStripHTML()) + `
 // ---------------------------------------------------------------------------
 const form = document.querySelector('#kundli-form')
 const output = document.querySelector('#output')
+document.querySelector('#asp-open-kundli')?.addEventListener('click', event => {
+  event.preventDefault()
+  form.hidden = false
+  document.querySelector('#asp-home').hidden = true
+  form.scrollIntoView({ behavior: 'smooth' })
+})
 const langToggle = document.querySelector('#lang-toggle')
 const searchBtn = document.querySelector('#search-btn')
 const searchNote = document.querySelector('#search-note')
