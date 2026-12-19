@@ -1852,3 +1852,69 @@ body.kundli-app-mode .asp-home a:active {
     gap:8px 5px;
   }
 }
+/* ASTRO SUMAN PANDIT SIDE DRAWER */
+body.kundli-app-mode .asp-menu-button {
+  border: 0;
+  background: transparent;
+  color: #17233d;
+  font-size: 30px;
+  cursor: pointer;
+  padding: 4px 10px;
+}
+
+body.kundli-app-mode .asp-side-menu {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: min(300px, 82vw);
+  height: 100vh;
+  background: #fff;
+  z-index: 10001;
+  box-shadow: 5px 0 25px #0003;
+  transform: translateX(-110%);
+  transition: transform .25s ease;
+  overflow-y: auto;
+}
+
+body.kundli-app-mode .asp-side-menu.open {
+  transform: translateX(0);
+}
+
+body.kundli-app-mode .asp-profile {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 25px 15px;
+  background: #fff7e9;
+  color: #17233d;
+}
+
+body.kundli-app-mode .asp-avatar {
+  font-size: 30px;
+  color: #b7791f;
+}
+
+body.kundli-app-mode .asp-profile small {
+  display: block;
+  margin-top: 5px;
+}
+
+body.kundli-app-mode .asp-side-menu nav a {
+  display: block;
+  padding: 14px 16px;
+  color: #222;
+  text-decoration: none;
+  border-bottom: 1px solid #eee;
+  font-size: 14px;
+}
+
+body.kundli-app-mode .asp-menu-overlay {
+  position: fixed;
+  inset: 0;
+  background: #0006;
+  z-index: 10000;
+}
+
+body.kundli-app-mode .asp-menu-overlay.show {
+  display: block;
+}
