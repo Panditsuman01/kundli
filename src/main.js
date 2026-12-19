@@ -348,8 +348,6 @@ sideMenu?.querySelectorAll('a').forEach(link => {
 document.addEventListener('keydown', event => {
   if (event.key === 'Escape') closeSideMenu()
 })
-
-menuOverlay?.addEventListener('click', closeSideMenu)
 let lastValues = null // last successfully validated form values
 // Saved Kundlis - local device storage
 const SAVED_KUNDLIS_KEY = 'asp-saved-kundlis-v1';
