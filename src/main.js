@@ -317,6 +317,73 @@ function saveCurrentKundli(values) {
   saved.unshift(entry);
   localStorage.setItem(SAVED_KUNDLIS_KEY, JSON.stringify(saved.slice(0, 100)));
 }
+function renderSavedKundlis() {
+  if (!appMode) return;
+
+  const section = document.getElementById('saved-kundlis');
+  const list = document.getElementById('saved-kundli-list');
+  if (!section || !list) return;
+
+  const saved = getSavedKundlis();
+  section.hidden = false;
+  list.replaceChildren();
+
+  if (!saved.length) {
+    list.textContent = 'अभी कोई Kundli सेव नहीं है।';
+    return;
+  }
+
+  saved.forEach(item => {
+    const card = document.createElement('div');
+    card.style.cssText = 'padding:12px;margin:10px 0;border:1px solid #b99a55;border-radius:10px';
+
+    const title = document.createElement('strong');
+    title.textContent = item.name || 'बिना नाम की Kundli';
+
+    const details = document.createElement('p');
+    details.textContent = `${item.day}/${item.month}/${item.year} • ${item.place || ''}`;
+
+    const open = document.createElement('button');
+    open.type = 'button';
+    open.textContent = 'खोलें';
+    open.style.marginRight = '10px';
+    open.addEventListener('click', () => {
+      const params = new URLSearchParams({
+        app: '1',
+        name: item.name || '',
+        gender: item.gender || '',
+        day: String(item.day || ''),
+        month: String(item.month || ''),
+        year: String(item.year || ''),
+        hour: String(item.hour || '0'),
+        min: String(item.min || '0'),
+        sec: String(item.sec || '0'),
+        place: item.place || '',
+        lat: String(item.lat ?? ''),
+        lng: String(item.lng ?? ''),
+        tz: item.tz || ''
+      });
+      window.location.href = `${window.location.pathname}?${params}`;
+    });
+
+    const remove = document.createElement('button');
+    remove.type = 'button';
+    remove.textContent = 'हटाएँ';
+    remove.addEventListener('click', () => {
+      if (!confirm('क्या यह Kundli हटानी है?')) return;
+      localStorage.setItem(
+        SAVED_KUNDLIS_KEY,
+        JSON.stringify(getSavedKundlis().filter(x => x.id !== item.id))
+      );
+      renderSavedKundlis();
+    });
+
+    card.append(title, details, open, remove);
+    list.appendChild(card);
+  });
+}
+
+if (appMode) renderSavedKundlis();
 let lastErrors = {} // last validation errors (to re-render on language switch)
 let selectedPlace = null // place picked from search results: {name, admin1, country, latitude, longitude, timezone}
 let lastResults = [] // current search results (array of places)
