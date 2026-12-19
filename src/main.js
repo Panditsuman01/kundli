@@ -130,7 +130,8 @@ app.innerHTML = (appMode ? '' : mybapujiStripHTML()) + `
   <div class="wrap">
     
     <header class="site-header">
-            <div id="asp-menu-overlay" class="asp-menu-overlay" hidden></div>
+            <button id="asp-menu-button" class="asp-menu-button" type="button" aria-label="मेन्यू खोलें">☰</button>
+<div id="asp-menu-overlay" class="asp-menu-overlay" hidden></div>
       <aside id="asp-side-menu" class="asp-side-menu">
         <div class="asp-profile">
           <div class="asp-avatar">ॐ</div>
