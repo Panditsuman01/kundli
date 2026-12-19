@@ -320,7 +320,22 @@ const placeInput = document.querySelector('#f-place')
 const resultsBox = document.querySelector('#results')
 const placeConfirm = document.querySelector('#place-confirm')
 const manualBox = document.querySelector('#manual-box')
+// Side menu open and close
+const menuButton = document.querySelector('#asp-menu-button')
+const sideMenu = document.querySelector('#asp-side-menu')
+const menuOverlay = document.querySelector('#asp-menu-overlay')
 
+function closeSideMenu() {
+  sideMenu?.classList.remove('open')
+  menuOverlay?.classList.remove('show')
+}
+
+menuButton?.addEventListener('click', () => {
+  sideMenu?.classList.toggle('open')
+  menuOverlay?.classList.toggle('show')
+})
+
+menuOverlay?.addEventListener('click', closeSideMenu)
 let lastValues = null // last successfully validated form values
 // Saved Kundlis - local device storage
 const SAVED_KUNDLIS_KEY = 'asp-saved-kundlis-v1';
