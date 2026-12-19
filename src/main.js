@@ -690,7 +690,7 @@ function applyLanguage() {
   if (Object.keys(lastErrors).length > 0) showErrors(lastErrors)
   if (lastValues) showSummary(lastValues, false)
 }
-
+if (values.kundli && !values.kundliError) saveCurrentKundli(values)
 // ---------------------------------------------------------------------------
 // Read the form (the shared validation rules live in src/birthvalidate.js —
 // one copy used by this page, /match/ and the homepage Kundli mini-widget)
