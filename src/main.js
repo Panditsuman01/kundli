@@ -202,6 +202,9 @@ app.innerHTML = (appMode ? '' : mybapujiStripHTML()) + `
 </section>
       <form id="kundli-form" class="card" novalidate hidden>
         <h2 class="form-heading" data-i18n="form.heading"></h2>
+        <button id="asp-back-home" type="button" class="secondary">
+  ← होमपेज पर वापस जाएँ
+</button>
 
         <div class="field">
           <label for="f-name" data-i18n="form.name"></label>
