@@ -548,19 +548,49 @@ export function nakshatraLabel(number) {
   return sideBySide(NAKSHATRAS[number - 1])
 }
 
- let lang = localStorage.getItem('asp-language') || 'hi'
+const SUPPORTED_LANGUAGES = [
+  { code: 'hi', name: 'हिंदी' },
+  { code: 'en', name: 'English' },
+  { code: 'bn', name: 'বাংলা' },
+  { code: 'te', name: 'తెలుగు' },
+  { code: 'mr', name: 'मराठी' },
+  { code: 'ta', name: 'தமிழ்' },
+  { code: 'gu', name: 'ગુજરાતી' },
+  { code: 'kn', name: 'ಕನ್ನಡ' },
+  { code: 'ml', name: 'മലയാളം' },
+  { code: 'pa', name: 'ਪੰਜਾਬੀ' },
+  { code: 'or', name: 'ଓଡ଼ିଆ' },
+  { code: 'as', name: 'অসমীয়া' },
+  { code: 'ur', name: 'اردو' },
+  { code: 'sa', name: 'संस्कृत' },
+  { code: 'kok', name: 'कोंकणी' },
+  { code: 'ne', name: 'नेपाली' },
+  { code: 'sd', name: 'सिंधी' },
+  { code: 'doi', name: 'डोगरी' },
+  { code: 'mai', name: 'मैथिली' },
+  { code: 'mni', name: 'मणिपुरी' },
+  { code: 'brx', name: 'बोडो' },
+  { code: 'sat', name: 'संथाली' },
+  { code: 'ks', name: 'कश्मीरी' }
+]
 
-if (lang !== 'hi' && lang !== 'en') lang = 'hi'
+let lang = localStorage.getItem('asp-language') || 'hi'
+
+if (!SUPPORTED_LANGUAGES.some(item => item.code === lang)) lang = 'hi'
 
 export function getLang() {
   return lang
 }
 
 export function setLang(next) {
-  if (next === 'hi' || next === 'en') {
+  if (SUPPORTED_LANGUAGES.some(item => item.code === next)) {
     lang = next
     localStorage.setItem('asp-language', next)
   }
+}
+
+export function getSupportedLanguages() {
+  return SUPPORTED_LANGUAGES
 }
 
 // t('some.key') -> string in the active language
