@@ -130,26 +130,30 @@ app.innerHTML = (appMode ? '' : mybapujiStripHTML()) + `
   <div class="wrap">
     
     <header class="site-header">
-      ${appMode ? `
-      <details class="asp-menu">
-        <summary aria-label="मेन्यू">☰</summary>
-        <nav class="asp-menu-panel">
-          <h2>ASTRO SUMAN PANDIT</h2>
-          <a href="#asp-home">🏠 होम</a>
-          <a href="#kundli-form">✧ जन्म कुंडली</a>
-          <a href="#saved-kundlis">📚 मेरी कुंडलियाँ</a>
-          <a href="${PAGES.match}">♥ कुंडली मिलान</a>
-          <a href="${PAGES.panchang}">📅 पंचांग</a>
-          <a href="${PAGES.bnn}">✦ BNN ज्योतिष</a>
-          <a href="#asp-home">♎ राशिफल</a>
-          <a href="#asp-home">🔮 फलादेश</a>
-          <a href="#asp-home">◷ शुभ मुहूर्त</a>
-          <a href="#asp-home">☼ ग्रह गोचर</a>
-          <a href="#asp-home">☾ महादशा</a>
-          <a href="#asp-home">🔢 अंक ज्योतिष</a>
+            <div id="asp-menu-overlay" class="asp-menu-overlay" hidden></div>
+      <aside id="asp-side-menu" class="asp-side-menu">
+        <div class="asp-profile">
+          <div class="asp-avatar">ॐ</div>
+          <div>
+            <strong>ASTRO SUMAN PANDIT</strong>
+            <small>वैदिक ज्योतिष ऐप</small>
+          </div>
+        </div>
+        <nav>
+          <a href="#asp-language">🌐 भाषा बदलें</a>
+          <a href="#asp-upgrade">⬆ प्लान अपग्रेड करें</a>
+          <a href="#asp-remove-ads">🚫 विज्ञापन हटाएँ</a>
+          <a href="#asp-feedback">📝 सुझाव दें</a>
+          <a href="#asp-rate">★ ऐप को रेट करें</a>
+          <a href="#asp-about">👥 हमारे बारे में</a>
+          <a href="#asp-register">📋 ज्योतिषी पंजीकरण</a>
+          <a href="#asp-download">⬇ डाउनलोड</a>
+          <a href="#asp-refer">🤝 रेफर करें और कमाएँ</a>
+          <a href="#asp-account">👤 मेरा अकाउंट</a>
+          <a href="#asp-support">🎧 हमसे बात करें</a>
+          <a href="#asp-subscription">▤ सब्सक्रिप्शन मैनेज करें</a>
         </nav>
-      </details>
-      ` : ''}
+      </aside>
       <div>
         <h1 data-i18n="app.title"></h1>
         <p class="sub" data-i18n="app.subtitle"></p>
