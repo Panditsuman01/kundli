@@ -595,7 +595,7 @@ export function getSupportedLanguages() {
 
 // t('some.key') -> string in the active language
 export function t(key) {
-  return STRINGS[lang][key] ?? STRINGS.en[key] ?? key
+  return (STRINGS[lang] || STRINGS.en)[key] ?? STRINGS.en[key] ?? key
 }
 
 // List of the 12 month names in the active language.
