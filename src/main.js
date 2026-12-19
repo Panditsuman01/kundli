@@ -271,6 +271,48 @@ const placeConfirm = document.querySelector('#place-confirm')
 const manualBox = document.querySelector('#manual-box')
 
 let lastValues = null // last successfully validated form values
+// Saved Kundlis - local device storage
+const SAVED_KUNDLIS_KEY = 'asp-saved-kundlis-v1';
+
+function getSavedKundlis() {
+  try {
+    return JSON.parse(localStorage.getItem(SAVED_KUNDLIS_KEY) || '[]');
+  } catch {
+    return [];
+  }
+}
+
+function saveCurrentKundli(values) {
+  if (!appMode || !values.kundli || values.kundliError) return;
+
+  const saved = getSavedKundlis();
+  const entry = {
+    id: Date.now(),
+    name: values.name,
+    gender: values.gender,
+    day: values.day,
+    month: values.month,
+    year: values.year,
+    hour: values.hour,
+    min: values.minute,
+    sec: values.second,
+    place: values.place,
+    lat: values.kundli.latitude ?? values.selectedPlace?.latitude ?? values.manual?.lat,
+    lng: values.kundli.longitude ?? values.selectedPlace?.longitude ?? values.manual?.lon,
+    tz: values.converted?.zone
+  };
+
+  const existing = saved.findIndex(x =>
+    x.name === entry.name &&
+    x.day === entry.day &&
+    x.month === entry.month &&
+    x.year === entry.year
+  );
+
+  if (existing >= 0) saved.splice(existing, 1);
+  saved.unshift(entry);
+  localStorage.setItem(SAVED_KUNDLIS_KEY, JSON.stringify(saved.slice(0, 100)));
+}
 let lastErrors = {} // last validation errors (to re-render on language switch)
 let selectedPlace = null // place picked from search results: {name, admin1, country, latitude, longitude, timezone}
 let lastResults = [] // current search results (array of places)
