@@ -128,12 +128,33 @@ document.head.append(appStyle)
 // ---------------------------------------------------------------------------
 app.innerHTML = (appMode ? '' : mybapujiStripHTML()) + `
   <div class="wrap">
+    
     <header class="site-header">
+      ${appMode ? `
+      <details class="asp-menu">
+        <summary aria-label="मेन्यू">☰</summary>
+        <nav class="asp-menu-panel">
+          <h2>ASTRO SUMAN PANDIT</h2>
+          <a href="#asp-home">🏠 होम</a>
+          <a href="#kundli-form">✧ जन्म कुंडली</a>
+          <a href="#saved-kundlis">📚 मेरी कुंडलियाँ</a>
+          <a href="${PAGES.match}">♥ कुंडली मिलान</a>
+          <a href="${PAGES.panchang}">📅 पंचांग</a>
+          <a href="${PAGES.bnn}">✦ BNN ज्योतिष</a>
+          <a href="#asp-home">♎ राशिफल</a>
+          <a href="#asp-home">🔮 फलादेश</a>
+          <a href="#asp-home">◷ शुभ मुहूर्त</a>
+          <a href="#asp-home">☼ ग्रह गोचर</a>
+          <a href="#asp-home">☾ महादशा</a>
+          <a href="#asp-home">🔢 अंक ज्योतिष</a>
+        </nav>
+      </details>
+      ` : ''}
       <div>
         <h1 data-i18n="app.title"></h1>
         <p class="sub" data-i18n="app.subtitle"></p>
         <p class="free-badge" data-i18n="app.badge"></p>
-        ${appMode ? '<a class="app-back-link" href="/kundli/">← मुख्य वेबसाइट</a>' : `
+        ${appMode ? '' : `
         <nav class="site-nav">
           <a href="${PAGES.kundli}" class="active" data-i18n="nav.home"></a>
           <a href="${PAGES.match}" data-i18n="nav.match"></a>
@@ -143,6 +164,27 @@ app.innerHTML = (appMode ? '' : mybapujiStripHTML()) + `
       </div>
       <button id="lang-toggle" class="lang-toggle" type="button"></button>
     </header>
+
+    ${appMode ? `
+    <section id="asp-home" style="padding:12px 0">
+      <h2>आपका ज्योतिष संसार 🙏</h2>
+      <div style="display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;text-align:center">
+        <a href="#kundli-form">✧<br>कुंडली</a>
+        <a href="${PAGES.match}">♥<br>कुंडली मिलान</a>
+        <a href="#asp-home">♎<br>राशिफल</a>
+        <a href="#asp-home">🔮<br>फलादेश</a>
+        <a href="#asp-home">💼<br>करियर</a>
+        <a href="#asp-home">💍<br>विवाह</a>
+        <a href="${PAGES.panchang}">📅<br>पंचांग</a>
+        <a href="#asp-home">◷<br>मुहूर्त</a>
+        <a href="#asp-home">☼<br>ग्रह गोचर</a>
+        <a href="#asp-home">☾<br>महादशा</a>
+        <a href="#asp-home">🔢<br>अंक ज्योतिष</a>
+        <a href="${PAGES.bnn}">✦<br>BNN</a>
+      </div>
+    </section>
+    ` : ''}
+
 
     <main>
     <section id="saved-kundlis" class="card" hidden>
