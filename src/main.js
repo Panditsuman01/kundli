@@ -200,7 +200,7 @@ app.innerHTML = (appMode ? '' : mybapujiStripHTML()) + `
   <h2>मेरी कुंडलियाँ</h2>
   <div id="saved-kundli-list"></div>
 </section>
-      <form id="kundli-form" class="card" novalidate>
+      <form id="kundli-form" class="card" novalidate hidden>
         <h2 class="form-heading" data-i18n="form.heading"></h2>
 
         <div class="field">
