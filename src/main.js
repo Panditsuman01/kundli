@@ -154,13 +154,11 @@ app.innerHTML = (appMode ? '' : mybapujiStripHTML()) + `
           <a href="#asp-support">🎧 हमसे बात करें</a>
           <a href="#asp-subscription">▤ सब्सक्रिप्शन मैनेज करें</a>
         </nav>
-      </aside>
-      <div id="asp-language-dialog" hidden>
-  <h3>अपनी भाषा चुनें</h3>
-  <select id="asp-language-select"></select>
-  <button id="asp-language-save" type="button">भाषा सेव करें</button>
-  <button id="asp-language-cancel" type="button">बंद करें</button>
-</div>
+  <div id="asp-language-dialog" hidden>
+  <div class="asp-language-box">
+    <h3>अपनी भाषा चुनें</h3>
+    <select id="asp-language-select" aria-label="अपनी भाषा चुनें"></select>
+  </div>
       <div>
         <h1 data-i18n="app.title"></h1>
         <p class="sub" data-i18n="app.subtitle"></p>
