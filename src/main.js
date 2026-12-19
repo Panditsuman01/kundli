@@ -328,11 +328,25 @@ const menuOverlay = document.querySelector('#asp-menu-overlay')
 function closeSideMenu() {
   sideMenu?.classList.remove('open')
   menuOverlay?.classList.remove('show')
+  if (menuOverlay) menuOverlay.hidden = true
 }
 
 menuButton?.addEventListener('click', () => {
-  sideMenu?.classList.toggle('open')
-  menuOverlay?.classList.toggle('show')
+  const isOpen = sideMenu?.classList.toggle('open')
+  if (menuOverlay) {
+    menuOverlay.hidden = !isOpen
+    menuOverlay.classList.toggle('show', !!isOpen)
+  }
+})
+
+menuOverlay?.addEventListener('click', closeSideMenu)
+
+sideMenu?.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', closeSideMenu)
+})
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') closeSideMenu()
 })
 
 menuOverlay?.addEventListener('click', closeSideMenu)
