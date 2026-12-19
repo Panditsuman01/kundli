@@ -1,7 +1,7 @@
 // main.js — Kundli app entry point: header + birth-details form.
 // Coming phases: full bilingual data (6), charts (7), results page (8).
 import './style.css'
-import { t, getLang, setLang, months, rashiLabel, grahaLabel, nakshatraLabel, monthEn } from './i18n.js'
+import { t, getLang, setLang, months, rashiLabel, grahaLabel, nakshatraLabel, monthEn, getSupportedLanguages } from './i18n.js'
 import { searchPlace } from './geocode.js'
 import { parseBirthParams } from './prefill.js'
 import { validateBirth } from './birthvalidate.js'
