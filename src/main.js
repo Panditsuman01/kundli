@@ -1208,6 +1208,7 @@ async function submitForm() {
     swePromise = null // allow a retry on the next attempt
     values.kundliError = true
   } finally {
+    if (values.kundli && !values.kundliError) saveCurrentKundli(values)
     values.kundliPending = false
     if (lastValues === values) showSummary(values, false)
   }
