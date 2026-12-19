@@ -1918,3 +1918,16 @@ body.kundli-app-mode .asp-menu-overlay {
 body.kundli-app-mode .asp-menu-overlay.show {
   display: block;
 }
+#asp-back-home {
+  display: block;
+  width: 100%;
+  margin: 0 0 16px;
+  padding: 12px;
+  background: #f3e8d5;
+  color: #6b421b;
+  border: 1px solid #c9a66b;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
