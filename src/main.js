@@ -1190,6 +1190,7 @@ async function submitForm() {
   values.kundliPending = true
   lastValues = values
   showSummary(values, true)
+  if (values.kundli && !values.kundliError) saveCurrentKundli(values)
 
   // The chart itself: loads the WASM engine on first use, then calculates.
   try {
