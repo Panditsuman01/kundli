@@ -548,14 +548,20 @@ export function nakshatraLabel(number) {
   return sideBySide(NAKSHATRAS[number - 1])
 }
 
-let lang = 'hi' // Hindi is the default language
+ let lang = localStorage.getItem('asp-language') || 'hi'
+
+if (lang !== 'hi' && lang !== 'en') lang = 'hi'
 
 export function getLang() {
   return lang
 }
 
 export function setLang(next) {
-  if (next === 'hi' || next === 'en') lang = next
+  if (next === 'hi' || next === 'en') {
+    lang = next
+    localStorage.setItem('asp-language', next)
+  }
+}
 }
 
 // t('some.key') -> string in the active language
