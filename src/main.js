@@ -188,7 +188,7 @@ app.innerHTML = (appMode ? '' : mybapujiStripHTML()) + `
 <a href="#asp-home">◷<br><span data-i18n="home.muhurat">मुहूर्त</span></a>
 <a href="#asp-home">☼<br><span data-i18n="home.transit">ग्रह गोचर</span></a>
 <a href="#asp-home">☾<br><span data-i18n="home.dasha">महादशा</span></a>
-<a href="#asp-home">🔢<br><span data-i18n="home.numerology">अंक ज्योतिष</span></a>
+<a href="${PAGES.ank}">🔢<br><span data-i18n="home.numerology">अंक ज्योतिष</span></a>
 <a href="${PAGES.bnn}">✦<br><span data-i18n="home.bnn">BNN</span></a>
       </div>
     </section>
