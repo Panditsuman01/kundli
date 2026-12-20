@@ -5,6 +5,8 @@ export const PAGES = {
   panchang: '/panchang/',
   bnn: '/bnn-chart/',
 }
+phal: '/kundli-phal/',
+ank: '/ank-jyotish-numerology/',
 
 export const WIDGET_PAGES = {
   kundli: '/kundli/widget/',
