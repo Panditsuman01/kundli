@@ -181,7 +181,7 @@ app.innerHTML = (appMode ? '' : mybapujiStripHTML()) + `
         <a href="#kundli-form" id="asp-open-kundli">✧<br><span data-i18n="home.kundli">कुंडली</span></a>
 <a href="${PAGES.match}">♥<br><span data-i18n="home.match">कुंडली मिलान</span></a>
 <a href="#asp-home">♎<br><span data-i18n="home.horoscope">राशिफल</span></a>
-<a href="#asp-home">🔮<br><span data-i18n="home.prediction">फलादेश</span></a>
+<a href="${PAGES.phal}">🔮<br><span data-i18n="home.prediction">फलादेश</span></a>
 <a href="#asp-home">💼<br><span data-i18n="home.career">करियर</span></a>
 <a href="#asp-home">💍<br><span data-i18n="home.marriage">विवाह</span></a>
 <a href="${PAGES.panchang}">📅<br><span data-i18n="home.panchang">पंचांग</span></a>
