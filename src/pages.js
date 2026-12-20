@@ -1,16 +1,14 @@
 
-// pages.js — public tool URLs
-
 export const PAGES = {
   kundli: '/kundli/',
-  match: '/match/',
+  match: '/kundli-milan/',
   panchang: '/panchang/',
-  bnn: '/bnn/',
+  bnn: '/bnn-chart/',
 }
 
 export const WIDGET_PAGES = {
   kundli: '/kundli/widget/',
-  match: '/match/widget/',
+  match: '/kundli-milan/widget/',
   panchang: '/panchang/widget/',
 }
 
